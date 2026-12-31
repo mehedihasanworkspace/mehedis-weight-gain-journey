@@ -247,9 +247,9 @@ function parseD(s){const[a,b,c]=String(s).split("-").map(Number);return new Date
 function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function addDays(s,n){const d=parseD(s);d.setDate(d.getDate()+n);return dstr(d)}
 function diffDays(a,b){return Math.round((parseD(a)-parseD(b))/864e5)}
-function chDay(d){d=d||CHDATE;if(!S.challenge.days[d])S.challenge.days[d]={noporn:false,noalc:false,cold:false,pushups:0,steps:"",readMin:0,sleepHrs:"",tasks:["","","","",""]};
+function chDay(d){d=d||CHDATE;if(!S.challenge.days[d])S.challenge.days[d]={cold:false,pushups:0,steps:"",readMin:0,sleepHrs:"",tasks:["","","","",""]};
 const r=S.challenge.days[d];if(!Array.isArray(r.tasks))r.tasks=["","","","",""];while(r.tasks.length<5)r.tasks.push("");return r}
-function chPeek(d){return S.challenge.days[d]||{noporn:false,noalc:false,cold:false,pushups:0,steps:"",readMin:0,sleepHrs:"",tasks:["","","","",""]}}
+function chPeek(d){return S.challenge.days[d]||{cold:false,pushups:0,steps:"",readMin:0,sleepHrs:"",tasks:["","","","",""]}}
 function chDayNum(d){return diffDays(d||todayStr(),S.challenge.start)+1}
 function pushTarget(d){const wk=Math.max(1,Math.ceil(Math.max(1,chDayNum(d))/7));
 return wk<=2?60:wk<=4?80:wk<=6?100:wk<=8?130:wk<=10?160:200}
@@ -259,7 +259,6 @@ let h=(b[0]*60+b[1])-(a[0]*60+a[1]);if(h<0)h+=1440;return Math.round(h/6)/10}ret
 function chItems(d){const r=chPeek(d),dd=S.daily[d]||{egg:0,water:0};
 const tasks=(r.tasks||[]).filter(t=>String(t).trim()).length;
 return[
-["noporn","পর্ন দেখিনি",!!r.noporn],["noalc","অ্যালকোহল / নেশা না",!!r.noalc],
 ["egg","ডিম "+bn(dd.egg||0)+"/২টা"+((dd.egg||0)>=3?" (বোনাস! 🎉)":""),(dd.egg||0)>=2],
 ["water","পানি "+bn(dd.water||0)+"/১২ গ্লাস (প্রায় ৩ লিটার)",(dd.water||0)>=12],
 ["sleep","ঘুম "+bn(sleepHours(d))+"/৭ ঘণ্টা",sleepHours(d)>=7],
@@ -269,62 +268,58 @@ return[
 ["read","লেখা/পড়া "+bn(r.readMin||0)+"/৩০ মিনিট",(r.readMin||0)>=30],
 ["tasks","আজকের ৫টা কাজ লেখা ("+bn(tasks)+"/৫)",tasks>=5]]}
 function chScore(d){return chItems(d).filter(x=>x[2]).length}
-function chStreak(){let n=0,d=todayStr();if(chScore(d)<8)d=addDays(d,-1);
-while(chScore(d)>=8){n++;d=addDays(d,-1);if(n>400)break}return n}
+function chStreak(){let n=0,d=todayStr();if(chScore(d)<7)d=addDays(d,-1);
+while(chScore(d)>=7){n++;d=addDays(d,-1);if(n>400)break}return n}
 function chTotals(){const dates=new Set(Object.keys(S.challenge.days));
 for(let i=0;i<90;i++){const d=addDays(S.challenge.start,i);if(d<=todayStr())dates.add(d)}
-const t={noporn:0,noalc:0,egg:0,water:0,sleep:0,steps:0,pushups:0,cold:0,read:0,tasks:0,full:0};
+const t={egg:0,water:0,sleep:0,steps:0,pushups:0,cold:0,read:0,tasks:0,full:0};
 dates.forEach(d=>{const r=chPeek(d),dd=S.daily[d]||{};
-if(r.noporn)t.noporn++;if(r.noalc)t.noalc++;if(r.cold)t.cold++;
+if(r.cold)t.cold++;
 t.egg+=dd.egg||0;t.water+=dd.water||0;t.steps+=+r.steps||0;t.pushups+=r.pushups||0;t.read+=r.readMin||0;
 if(sleepHours(d)>=7)t.sleep++;if((r.tasks||[]).filter(x=>String(x).trim()).length>=5)t.tasks++;
-if(chScore(d)>=8)t.full++});return t}
+if(chScore(d)>=7)t.full++});return t}
 function chSummary(){const sc=chScore(todayStr()),num=chDayNum(todayStr());
 return `<div class="card chal"><div class="spread"><h2>🏆 ৩ মাসের চ্যালেঞ্জ</h2><span class="pill">${num<1?"শুরু "+fmtD(S.challenge.start):num>90?"৯০ দিন শেষ 🎉":"দিন "+bn(num)+"/৯০"}</span></div>
-<div class="spread"><span>আজকের স্কোর</span><b class="big">${bn(sc)}/১০</b></div>
-<div class="bar"><i style="width:${sc*10}%"></i></div>
-<p class="muted">ধারাবাহিকতা: <b>🔥 ${bn(chStreak())} দিন</b> (দিনে অন্তত ৮/১০ পেলেই ধারাবাহিকতা বাড়ে)</p>
+<div class="spread"><span>আজকের স্কোর</span><b class="big">${bn(sc)}/৮</b></div>
+<div class="bar"><i style="width:${sc*12.5}%"></i></div>
+<p class="muted">ধারাবাহিকতা: <b>🔥 ${bn(chStreak())} দিন</b> (দিনে অন্তত ৭/৮ পেলেই ধারাবাহিকতা বাড়ে)</p>
 <button class="btn" style="margin-top:10px" onclick="goChallenge()">চ্যালেঞ্জে টিক দাও</button></div>`}
 function chTickRow(k,label,done){return `<label class="check ${done?"done":""}"><input type="checkbox" ${done?"checked":""} onchange="chToggle('${k}',this.checked)"><span class="tick">${done?"✓":""}</span><span class="clabel">${label}</span></label>`}
 function vChallenge(){const d=CHDATE,r=chDay(d),dd=day(d),sc=chScore(d),num=chDayNum(d),t=chTotals();
 const wk=Math.max(1,Math.ceil(Math.max(1,num)/7)),sh=sleepHours(d);
 const cells=Array.from({length:90},(_,i)=>{const ds=addDays(S.challenge.start,i);
 const has=!!S.challenge.days[ds]||!!S.daily[ds];const s2=has?chScore(ds):-1;
-const cls=s2>=8?"p3":s2>=5?"p2":s2>=1?"p1":"";
-return `<button type="button" class="chcell ${cls} ${ds===d?"sel":""} ${ds>todayStr()?"future":""}" title="${fmtD(ds)}${s2>=0?" — স্কোর "+bn(s2)+"/১০":""}" onclick="CHDATE='${ds}';render()">${bn(i+1)}</button>`}).join("");
+const cls=s2>=7?"p3":s2>=4?"p2":s2>=1?"p1":"";
+return `<button type="button" class="chcell ${cls} ${ds===d?"sel":""} ${ds>todayStr()?"future":""}" title="${fmtD(ds)}${s2>=0?" — স্কোর "+bn(s2)+"/৮":""}" onclick="CHDATE='${ds}';render()">${bn(i+1)}</button>`}).join("");
 return `<div class="card wide chal" id="challenge"><div class="spread"><h2>🏆 ৩ মাসের চ্যালেঞ্জ</h2>
 <span class="pill">${num<1?"শুরু হতে আর "+bn(1-num)+" দিন":num>90?"৯০ দিন শেষ 🎉":"দিন "+bn(num)+"/৯০ · সপ্তাহ "+bn(wk)}</span></div>
-<p class="muted">ভাইরাল তালিকাটা তোমার শরীর, বাজেট আর পড়াশোনার সঙ্গে মিলিয়ে সাজানো। দিনে <b>অন্তত ৮/১০</b> পেলেই দিনটা সম্পূর্ণ ধরা হবে—একদিন কম হলে হাল ছেড়ো না।</p>
+<p class="muted">ভাইরাল তালিকাটা তোমার শরীর, বাজেট আর পড়াশোনার সঙ্গে মিলিয়ে সাজানো। দিনে <b>অন্তত ৭/৮</b> পেলেই দিনটা সম্পূর্ণ ধরা হবে—একদিন কম হলে হাল ছেড়ো না।</p>
 <div class="row" style="margin:10px 0"><span style="flex:1;min-width:150px"><label>চ্যালেঞ্জ শুরুর তারিখ</label><input type="date" value="${S.challenge.start}" onchange="chSetStart(this.value)"></span>
 <span style="flex:1;min-width:150px"><label>কোন দিনের হিসাব</label><input type="date" value="${d}" onchange="CHDATE=this.value||todayStr();render()"></span>
 ${d!==todayStr()?`<button class="btn ghost small" onclick="CHDATE=todayStr();render()">আজকে ফিরো</button>`:""}</div>
-<div class="spread"><span>${d===todayStr()?"আজকের":"এই দিনের"} স্কোর</span><b class="big">${bn(sc)}/১০</b></div>
-<div class="bar"><i style="width:${sc*10}%"></i></div>
-<p class="muted">🔥 ধারাবাহিকতা <b>${bn(chStreak())} দিন</b> · সম্পূর্ণ দিন (৮+) মোট <b>${bn(t.full)}টা</b></p>
-${chTickRow("noporn","১. পর্ন দেখিনি",r.noporn)}
-${chTickRow("noalc","২. অ্যালকোহল / নেশা না",r.noalc)}
-<div class="chrow ${dd.egg>=2?"done":""}"><span class="clabel">৩. ডিম — লক্ষ্য ২টা${dd.egg>=3?" <b>(বোনাস! 🎉)</b>":dd.egg===2?" ✓":""}<br><span class="muted">৩–৪টা পারলে বোনাস, বাজেটে না কুলালে ২টাই যথেষ্ট</span></span>
+<div class="spread"><span>${d===todayStr()?"আজকের":"এই দিনের"} স্কোর</span><b class="big">${bn(sc)}/৮</b></div>
+<div class="bar"><i style="width:${sc*12.5}%"></i></div>
+<p class="muted">🔥 ধারাবাহিকতা <b>${bn(chStreak())} দিন</b> · সম্পূর্ণ দিন (৭+) মোট <b>${bn(t.full)}টা</b></p>
+<div class="chrow ${dd.egg>=2?"done":""}"><span class="clabel">১. ডিম — লক্ষ্য ২টা${dd.egg>=3?" <b>(বোনাস! 🎉)</b>":dd.egg===2?" ✓":""}<br><span class="muted">৩–৪টা পারলে বোনাস, বাজেটে না কুলালে ২টাই যথেষ্ট</span></span>
 <span class="counter"><button onclick="countDate('${d}','egg',-1)">−</button><b class="big">${bn(dd.egg)}</b><button class="plus" onclick="countDate('${d}','egg',1)">+</button></span></div>
-<div class="chrow ${dd.water>=12?"done":""}"><span class="clabel">৪. পানি — লক্ষ্য ১২ গ্লাস (প্রায় ৩ লিটার)${dd.water>=12?" ✓":""}<br><span class="muted">আজ ট্যাবের পানির হিসাবের সঙ্গেই মিলে যাবে, আলাদা করে লিখতে হবে না</span></span>
+<div class="chrow ${dd.water>=12?"done":""}"><span class="clabel">২. পানি — লক্ষ্য ১২ গ্লাস (প্রায় ৩ লিটার)${dd.water>=12?" ✓":""}<br><span class="muted">আজ ট্যাবের পানির হিসাবের সঙ্গেই মিলে যাবে, আলাদা করে লিখতে হবে না</span></span>
 <span class="counter"><button onclick="countDate('${d}','water',-1)">−</button><b class="big">${bn(dd.water)}</b><button class="plus" onclick="countDate('${d}','water',1)">+</button></span></div>
-<div class="chrow ${sh>=7?"done":""}"><span class="clabel">৫. ঘুম — লক্ষ্য ৭ ঘণ্টা${sh>=7?" ✓":""}<br><span class="muted">${+r.sleepHrs>0?"নিজে বসানো হিসাব":sh>0?"আজ ট্যাবের ঘুমের সময় থেকে হিসাব হয়েছে":"ঘুমের সময় না লিখলে এখানে ঘণ্টা বসাও"}</span></span>
+<div class="chrow ${sh>=7?"done":""}"><span class="clabel">৩. ঘুম — লক্ষ্য ৭ ঘণ্টা${sh>=7?" ✓":""}<br><span class="muted">${+r.sleepHrs>0?"নিজে বসানো হিসাব":sh>0?"আজ ট্যাবের ঘুমের সময় থেকে হিসাব হয়েছে":"ঘুমের সময় না লিখলে এখানে ঘণ্টা বসাও"}</span></span>
 <span class="counter"><button onclick="chSleep(-0.5)">−</button><b class="big">${bn(sh)}</b><button class="plus" onclick="chSleep(0.5)">+</button></span></div>
-<div class="chrow ${(+r.steps||0)>=10000?"done":""}"><span class="clabel">৬. কদম — লক্ষ্য ১০,০০০${(+r.steps||0)>=10000?" ✓":""}<br><span class="muted">ফোনের স্টেপ কাউন্টার দেখে সংখ্যাটা লেখো</span></span>
+<div class="chrow ${(+r.steps||0)>=10000?"done":""}"><span class="clabel">৪. কদম — লক্ষ্য ১০,০০০${(+r.steps||0)>=10000?" ✓":""}<br><span class="muted">ফোনের স্টেপ কাউন্টার দেখে সংখ্যাটা লেখো</span></span>
 <span class="row"><input type="number" inputmode="numeric" min="0" step="100" value="${esc(r.steps)}" placeholder="যেমন: ৮৫০০" style="width:130px" onchange="chSet('steps',this.value)"></span></div>
-<div class="chrow ${r.pushups>=pushTarget(d)?"done":""}"><span class="clabel">৭. পুশ-আপ — আজ মোট <b>${bn(r.pushups||0)}/${bn(pushTarget(d))}টা</b>${r.pushups>=pushTarget(d)?" ✓":""}<br><span class="muted">সারাদিনে ভাগে ভাগে করো (যেমন ১০টা করে কয়েকবার)। লক্ষ্য প্রতি ২ সপ্তাহে বাড়বে: ৬০ → ৮০ → ১০০ → ১৩০ → ১৬০ → ২০০। ব্যথা হলে বিশ্রাম নাও, সপ্তাহে ১ দিন হালকা রাখো।</span></span>
+<div class="chrow ${r.pushups>=pushTarget(d)?"done":""}"><span class="clabel">৫. পুশ-আপ — আজ মোট <b>${bn(r.pushups||0)}/${bn(pushTarget(d))}টা</b>${r.pushups>=pushTarget(d)?" ✓":""}<br><span class="muted">সারাদিনে ভাগে ভাগে করো (যেমন ১০টা করে কয়েকবার)। লক্ষ্য প্রতি ২ সপ্তাহে বাড়বে: ৬০ → ৮০ → ১০০ → ১৩০ → ১৬০ → ২০০। ব্যথা হলে বিশ্রাম নাও, সপ্তাহে ১ দিন হালকা রাখো।</span></span>
 <span class="chbtns"><button class="btn ghost small" onclick="chAdd('pushups',-10)">−১০</button><button class="btn small" onclick="chAdd('pushups',10)">+১০</button><button class="btn small" onclick="chAdd('pushups',20)">+২০</button></span></div>
-${chTickRow("cold","৮. সকালে ঠান্ডা পানি (মুখ ধোয়া / গোসল)",r.cold)}
-<div class="chrow ${r.readMin>=30?"done":""}"><span class="clabel">৯. লেখা/পড়া — <b>${bn(r.readMin||0)}/৩০ মিনিট</b>${r.readMin>=30?" ✓":""}<br><span class="muted">১০,০০০ শব্দের বদলে প্রতিদিন ৩০ মিনিট মন দিয়ে লেখা বা পড়া</span></span>
+${chTickRow("cold","৬. সকালে ঠান্ডা পানি (মুখ ধোয়া / গোসল)",r.cold)}
+<div class="chrow ${r.readMin>=30?"done":""}"><span class="clabel">৭. লেখা/পড়া — <b>${bn(r.readMin||0)}/৩০ মিনিট</b>${r.readMin>=30?" ✓":""}<br><span class="muted">১০,০০০ শব্দের বদলে প্রতিদিন ৩০ মিনিট মন দিয়ে লেখা বা পড়া</span></span>
 <span class="chbtns"><button class="btn ghost small" onclick="chAdd('readMin',-10)">−১০</button><button class="btn small" onclick="chAdd('readMin',10)">+১০ মিনিট</button><button class="btn small" onclick="chSet('readMin',30)">৩০ হলো ✓</button></span></div>
-<div class="chrow ${(r.tasks||[]).filter(x=>String(x).trim()).length>=5?"done":""}"><span class="clabel" style="flex-basis:100%">১০. আজকের ৫টা কাজ লেখো <span class="muted">(রাতে ঘুমানোর আগে, ছোট কাজ হলেও চলবে)</span></span>
+<div class="chrow ${(r.tasks||[]).filter(x=>String(x).trim()).length>=5?"done":""}"><span class="clabel" style="flex-basis:100%">৮. আজকের ৫টা কাজ লেখো <span class="muted">(রাতে ঘুমানোর আগে, ছোট কাজ হলেও চলবে)</span></span>
 ${[0,1,2,3,4].map(i=>`<input type="text" value="${esc(r.tasks[i])}" placeholder="কাজ ${bn(i+1)}" style="flex:1 1 160px" onchange="chTask(${i},this.value)">`).join("")}</div>
 <h3>৯০ দিনের ছবি</h3>
 <div class="chgrid">${cells}</div>
-<p class="muted">গাঢ় সবুজ = ৮+ স্কোর · মাঝারি = ৫–৭ · হালকা = ১–৪। যেকোনো ঘরে চাপ দিলে সেই দিনের হিসাব দেখা/বদলানো যাবে।</p>
+<p class="muted">গাঢ় সবুজ = ৭+ স্কোর · মাঝারি = ৪–৬ · হালকা = ১–৩। যেকোনো ঘরে চাপ দিলে সেই দিনের হিসাব দেখা/বদলানো যাবে।</p>
 <h3>মোট হিসাব</h3>
 <div class="statgrid">
-<div class="stat"><div class="v">${bn(t.noporn)}</div><div class="l">পর্ন-মুক্ত দিন</div></div>
-<div class="stat"><div class="v">${bn(t.noalc)}</div><div class="l">নেশা-মুক্ত দিন</div></div>
 <div class="stat"><div class="v">${bn(t.egg)}</div><div class="l">মোট ডিম</div></div>
 <div class="stat"><div class="v">${bn(t.water)}</div><div class="l">মোট পানি (গ্লাস)</div></div>
 <div class="stat"><div class="v">${bn(t.sleep)}</div><div class="l">৭ ঘণ্টা ঘুমের দিন</div></div>
@@ -596,7 +591,7 @@ function vGuide(){return `<div class="card guide" style="margin-bottom:16px">
 <li><b>ছবি সেভ হচ্ছে না:</b> জায়গা শেষ হতে পারে—পুরোনো ছবি মুছো বা ব্যাকআপ নিয়ে জায়গা খালি করো।</li></ul></div>
 <div class="card" id="g9"><h2>৯. ৩ মাসের চ্যালেঞ্জ</h2><ul>
 <li><b>আজ</b> ট্যাবে চ্যালেঞ্জের সারাংশ (আজকের স্কোর আর ধারাবাহিকতা) দেখবে; পুরো অংশটা <b>ব্যায়াম</b> ট্যাবের একদম ওপরে।</li>
-<li>প্রতিদিন ১০টা কাজে টিক/সংখ্যা বসাও। <b>অন্তত ৮/১০</b> পেলেই দিন সম্পূর্ণ, ধারাবাহিকতা বাড়বে। একদিন কম হলেও পরের দিন আবার শুরু করো।</li>
+<li>প্রতিদিন ৮টা কাজে টিক/সংখ্যা বসাও। <b>অন্তত ৭/৮</b> পেলেই দিন সম্পূর্ণ, ধারাবাহিকতা বাড়বে। একদিন কম হলেও পরের দিন আবার শুরু করো।</li>
 <li>ডিম আর পানির হিসাব আজ ট্যাবের কাউন্টারের সঙ্গেই মিলে যায়—দুই জায়গায় লিখতে হবে না। ঘুমের হিসাব ঘুমের সময় থেকে নিজে নিজে আসে, না হলে ঘণ্টা বসিয়ে দাও।</li>
 <li><b>পুশ-আপ কেন ৩০০ নয়:</b> এখন তুমি একবারে প্রায় ২০টা পারো। হঠাৎ দিনে ৩০০ করতে গেলে কাঁধ-কবজিতে ব্যথা হয়ে ব্যায়ামই বন্ধ হয়ে যেতে পারে। তাই লক্ষ্য সারাদিনে ভাগে ভাগে ৬০টা থেকে শুরু, প্রতি ২ সপ্তাহে বেড়ে শেষে ২০০। ব্যথা হলে বিশ্রাম, সপ্তাহে ১ দিন হালকা।</li>
 <li><b>লেখা কেন ৩০ মিনিট:</b> দিনে ১০,০০০ শব্দ লেখা প্রায় অসম্ভব আর পড়াশোনার সময় খেয়ে ফেলবে। প্রতিদিন ৩০ মিনিট মন দিয়ে লেখা/পড়াই আসল লাভ দেবে।</li>
