@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEHEDI'S Weight Gain Journey</title>
+<meta name="description" content="মেহেদীর ওজন বাড়ানোর যাত্রা — ৫৪ কেজি থেকে ৬০/৬৪ কেজি">
+<style>
+:root{--bg:#f4f7f2;--card:#fff;--text:#1c2a1e;--muted:#5c6b5e;--acc:#1e8e4f;--acc2:#f59e0b;--border:#dce6dc;--soft:#e8f4ec;--danger:#c62828;--fs:16px}
+body.dark{--bg:#101612;--card:#1a241c;--text:#e8f0e9;--muted:#9db3a1;--border:#2c3a2f;--soft:#223128;--acc:#34c172}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);font-size:var(--fs);line-height:1.55;padding-bottom:84px}
+header{background:linear-gradient(135deg,#14532d,#1e8e4f);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{font-size:1.35rem;letter-spacing:.3px}
+header p{opacity:.9;font-size:.9rem}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:50}
+nav.tabs button{flex:1;background:none;border:none;padding:10px 2px 12px;font-size:.92rem;color:var(--muted);cursor:pointer;font-family:inherit}
+nav.tabs button.on{color:var(--acc);font-weight:700;border-top:3px solid var(--acc)}
+main{max-width:1200px;margin:0 auto;padding:14px 12px}
+section.tab{display:none}
+section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h2{font-size:1.08rem;margin-bottom:8px}
+.card h3{font-size:1rem;margin:10px 0 6px}
+.muted{color:var(--muted);font-size:.9rem}
+.big{font-size:1.7rem;font-weight:800}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button.btn{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:1rem;cursor:pointer;font-family:inherit}
+button.btn.ghost{background:var(--soft);color:var(--text)}
+button.btn.warn{background:var(--acc2);color:#231a00}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+button.small{padding:6px 10px;font-size:.88rem;border-radius:8px}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);width:100%}
+label{font-size:.9rem;color:var(--muted);display:block;margin:8px 0 4px}
+.check{display:flex;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid var(--border);cursor:pointer}
+.check:last-child{border-bottom:none}
+.check input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+.check .kcal{margin-left:auto;color:var(--muted);font-size:.88rem;white-space:nowrap}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.bar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#57cc7f);border-radius:99px;transition:width .4s}
+.ringwrap{display:flex;align-items:center;gap:16px}
+.counter{display:flex;align-items:center;gap:12px}
+.counter button{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--soft);color:var(--text);font-size:1.3rem;cursor:pointer}
+.pill{display:inline-block;background:var(--soft);border-radius:99px;padding:3px 12px;font-size:.88rem;margin:2px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal div{aspect-ratio:1;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.cal div.p1{background:#bfe6cc}.cal div.p2{background:#6fce93}.cal div.p3{background:var(--acc);color:#fff;font-weight:700}
+body.dark .cal div.p1{background:#27513a}body.dark .cal div.p2{background:#2e7d52}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photos img{width:100%;border-radius:10px;display:block}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.sets button{width:46px;height:46px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;cursor:pointer}
+.sets button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.timer{font-size:2.2rem;font-weight:800;text-align:center;padding:8px}
+.guide h3{margin-top:16px}
+.guide ol,.guide ul{margin:6px 0 6px 22px}
+.guide li{margin:4px 0}
+.notice{background:#fff7e0;border:1px solid #f0d48a;color:#5b4a00;border-radius:12px;padding:12px;margin:10px 0}
+body.dark .notice{background:#3a3212;color:#f3e2a0;border-color:#6b5d1e}
+.ach{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.ach .ic{font-size:1.5rem;filter:grayscale(1);opacity:.4}
+.ach.got .ic{filter:none;opacity:1}
+svg.graph{width:100%;height:auto}
+@media(min-width:900px){
+ body{padding-bottom:20px}
+ nav.tabs{position:sticky;top:0;bottom:auto;border-top:none;border-bottom:1px solid var(--border);justify-content:center}
+ nav.tabs button{flex:none;padding:14px 26px;font-size:1rem}
+ nav.tabs button.on{border-top:none;border-bottom:3px solid var(--acc)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .grid .wide{grid-column:1/-1}
+ header h1{font-size:1.8rem}
+}
+@media(min-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}.grid .wide{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header>
+<h1>MEHEDI'S Weight Gain Journey</h1>
+<p>৫৪ কেজি থেকে ৬০ কেজি (বাড়তি লক্ষ্য ৬৪) — জানুয়ারি থেকে মার্চ ২০২৭</p>
+</header>
+<nav class="tabs" id="tabnav"></nav>
+<main id="app"></main>
+<script src="firebase-config.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtD=s=>{const[a,b,c]=s.split("-");return bn(+c)+"/"+bn(+b)+"/"+bn(a)};
+const KEY="mwgj_v1";
+let S;
+function defState(){return{settings:{start:54,main:60,stretch:64,height:170.5,dark:false,font:1,ramadan:false},
+weights:[{d:"2026-12-11",w:54}],daily:{},measurements:[],photos:[],pushups:[],expenses:[],pain:[],workouts:{}}}
+function load(){try{const r=localStorage.getItem(KEY);S=r?Object.assign(defState(),JSON.parse(r)):defState()}catch(e){S=defState()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){alert("জায়গা শেষ হয়ে গেছে! ছবি বেশি জমেছে। পুরোনো ছবি মুছে বা ব্যাকআপ ডাউনলোড করে জায়গা খালি করো।");return false}}
+function day(d){d=d||todayStr();if(!S.daily[d])S.daily[d]={checks:{},egg:0,water:0,sleepH:"",wakeH:"",hunger:"",mood:"",rchecks:{}};return S.daily[d]}
+const CHECKS=[["breakfast","সকালের নাস্তা (ভাত + আলু ভর্তা/ডাল + ডিম)",550],["lunch","দুপুরের খাবার (১.৫–২ প্লেট ভাত + ডাল + মাছ/মুরগি/শাক)",900],["snack","বিকেলের নাস্তা (ছোলা + বাদাম)",315],["dinner","রাতের খাবার (১.৫–২ প্লেট ভাত + ডাল/তরকারি)",750],["walk","হাঁটা / ব্যায়াম",0],["sleep","ঠিকমতো ঘুমের প্রস্তুতি (রাত ১০টায় ফোন দূরে)",0]];
+const RCHECKS=[["sehri","সেহরি (ভাত + ডিম/মাছ + ডাল)"],["iftar","ইফতার (ছোলা, খেজুর, পানি)"],["rdinner","রাতের খাবার"],["rsnack","তারাবির পর হালকা নাস্তা (বাদাম/ছোলা)"]];
+const FOODS=[["ভাত (১ প্লেট)",300,6],["মসুর ডাল (১ বাটি)",180,12],["আলু ভর্তা",170,3],["সিদ্ধ ডিম (১টা)",78,6],["ডিম ভাজি (১টা)",95,6],["ছোলা সিদ্ধ (৪০ গ্রাম শুকনো)",150,9],["চিনাবাদাম (এক মুঠো)",165,7],["মাছের তরকারি (১ টুকরো)",150,18],["মুরগির মাংস (১ টুকরো)",180,20],["পুঁই শাক",60,3],["লাল শাক",55,3],["রুটি (১টা)",110,3],["পরোটা (১টা)",260,4],["খিচুড়ি (১ প্লেট)",420,12],["তেল (১ টেবিল চামচ)",120,0],["চিনি (১ চা চামচ)",16,0],["খেজুর (৩টা)",90,1],["ভাজা ছোলা (৫০ গ্রাম)",190,10],["আলু সিদ্ধ (১টা বড়)",160,4],["সবজি তরকারি (১ বাটি)",110,3]];
+const EX=[["pushup","পুশ-আপ","৩ সেট × ১০–১২","হাত কাঁধের নিচে, শরীর সোজা লাইনের মতো রাখো। বুক মেঝের কাছাকাছি নামিয়ে ঠেলে ওঠো। কোমর ঝুলিয়ে দিও না।"],
+["squat","স্কোয়াট","৩ সেট × ১৫–২০","পা কাঁধের সমান ফাঁক, চেয়ারে বসার মতো পেছনে নামো, হাঁটু পায়ের আঙুলের দিকে রাখো।"],
+["row","বইভর্তি ব্যাগ রো","৩ সেট × ১০–১২","সামনে ঝুঁকে ব্যাগটা বুকের দিকে টানো, পিঠ সোজা রাখো।"],
+["bridge","গ্লুট ব্রিজ","৩ সেট × ১৫","চিৎ হয়ে শুয়ে হাঁটু ভাঁজ করে কোমর ওপরে তোলো, ১ সেকেন্ড ধরে রাখো।"],
+["plank","প্ল্যাঙ্ক","৩ সেট × ৩০–৪৫ সেকেন্ড","কনুইয়ে ভর দিয়ে শরীর সোজা রাখো, পেট শক্ত করে ধরো।"]];
+const MSG=["আজকের খাবারটাই আগামীকালের শক্তি। এক প্লেট বেশি খাও, এক ধাপ এগিয়ে যাও।","ওজন একদিনে বাড়ে না, প্রতিদিনের ছোট জয়েই বাড়ে। আজকের চেকলিস্ট শেষ করো।","তুমি ৫৪ থেকে শুরু করেছো, লক্ষ্য ৬০। প্রতিটা ডিম, প্রতিটা মুঠো বাদাম তোমাকে এগিয়ে নিচ্ছে।","ব্যায়ামে ব্যথা মানেই শরীর গড়ছে। বিশ্রাম নাও, খাও, আবার শুরু করো।","ধীরে হলেও থামো না। জানুয়ারির শেষে ৫৭ কেজি ছোঁয়ার চেষ্টা করো।","ঘুমও খাবারের মতোই জরুরি। আজ রাতে একটু আগে ঘুমাও।","ক্ষুধা কম হলেও অল্প অল্প করে বারবার খাও—এটাই তোমার কৌশল।"];
+const PRAYERS=[["ফজর",5,20],["যোহর",12,5],["আসর",15,35],["মাগরিব",17,35],["এশা",19,0]];
+const MONTH_ADJ=[0,5,20,40,55,60,55,40,20,0,-15,-10];
+function prayerTimes(){const m=new Date().getMonth();return PRAYERS.map(([n,h,mi])=>{let t=h*60+mi+MONTH_ADJ[m]+(n==="মাগরিব"||n==="এশা"?MONTH_ADJ[m]:0);return[n,Math.floor(t/60)%24,t%60]})}
+function latestW(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);return w[w.length-1]}
+function kcalToday(d){const dd=day(d);return CHECKS.reduce((s,[k,,kc])=>s+(dd.checks[k]?kc:0),0)}
+function completion(d){const dd=S.daily[d];if(!dd)return 0;return CHECKS.filter(([k])=>dd.checks[k]).length/CHECKS.length}
+function streak(){let n=0;const d=new Date();if(completion(todayStr())<0.5)d.setDate(d.getDate()-1);while(true){const s=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(completion(s)>=0.5){n++;d.setDate(d.getDate()-1)}else break}return n}
+let TAB="today";
+const TABS=[["today","আজ"],["weight","ওজন"],["diet","ডায়েট"],["exercise","ব্যায়াম"],["more","আরও"],["guide","গাইড"]];
+function ring(pct){const r=52,c=2*Math.PI*r;return `<svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--soft)" stroke-width="13"/><circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--acc)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,Math.max(0,pct)))}" transform="rotate(-90 65 65)"/><text x="65" y="62" text-anchor="middle" font-size="24" font-weight="800" fill="var(--text)">${bn(Math.round(pct*100))}%</text><text x="65" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">মূল লক্ষ্য</text></svg>`}
+function nextPrayer(){const now=new Date(),mins=now.getHours()*60+now.getMinutes();const pt=prayerTimes();for(const[n,h,m]of pt){const t=h*60+m;if(t>mins)return[n,t-mins]}return["ফজর (আগামীকাল)",pt[0][1]*60+pt[0][2]+1440-mins]}
+function vToday(){const dd=day(),lw=latestW(),st=S.settings;
+const pct=(lw.w-st.start)/(st.main-st.start),pctS=(lw.w-st.start)/(st.stretch-st.start);
+const[np,left]=nextPrayer();const msg=MSG[Math.floor(Date.now()/864e5)%MSG.length];
+return `<div class="grid">
+<div class="card wide"><div class="ringwrap">${ring(pct)}<div>
+<div class="muted">এখনকার ওজন (${fmtD(lw.d)})</div><div class="big">${bn(lw.w)} কেজি</div>
+<div>মূল লক্ষ্য <b>${bn(st.main)} কেজি</b> · বাড়তি লক্ষ্য <b>${bn(st.stretch)} কেজি</b> (${bn(Math.round(pctS*100))}%)</div>
+<div class="bar"><i style="width:${Math.min(100,Math.max(0,pctS*100))}%"></i></div>
+<div class="muted">${bn(st.start)} → ${bn(st.stretch)} কেজি · ধারাবাহিকতা: <b>${bn(streak())} দিন</b></div>
+</div></div><p style="margin-top:10px">💪 ${msg}</p></div>
+<div class="card wide"><div class="spread"><h2>আজকের চেকলিস্ট</h2><span class="pill">${bn(kcalToday())} / প্রায় ২,৫০০ ক্যালরি</span></div>
+${CHECKS.map(([k,label,kc])=>`<label class="check ${dd.checks[k]?"done":""}"><input type="checkbox" ${dd.checks[k]?"checked":""} onchange="toggleCheck('${k}',this.checked)"><span>${label}</span>${kc?`<span class="kcal">${bn(kc)} ক্যালরি</span>`:""}</label>`).join("")}
+<div class="row" style="margin-top:12px;gap:24px">
+<div><div class="muted">🥚 ডিম (লক্ষ্য ২টা)</div><div class="counter"><button onclick="count('egg',-1)">−</button><b class="big">${bn(dd.egg)}</b><button onclick="count('egg',1)">+</button></div></div>
+<div><div class="muted">💧 পানি (গ্লাস)</div><div class="counter"><button onclick="count('water',-1)">−</button><b class="big">${bn(dd.water)}</b><button onclick="count('water',1)">+</button></div></div>
+</div></div>
+<div class="card"><h2>🕌 নামাজের সময় (কুমিল্লা, আনুমানিক)</h2>
+<table>${prayerTimes().map(([n,h,m])=>`<tr><td>${n}</td><td>${bn(((h+11)%12)+1)}:${bn(String(m).padStart(2,"0"))} ${h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"রাত"}</td></tr>`).join("")}</table>
+<p style="margin-top:8px">পরের ওয়াক্ত: <b>${np}</b> — আর <b id="pcd">${bn(Math.floor(left/60))} ঘণ্টা ${bn(left%60)} মিনিট</b> বাকি</p>
+<p class="muted">সময় আনুমানিক; মসজিদের ঘড়িই শেষ কথা। রুটিন: ফজরের পর নাস্তা, যোহরের পর দুপুরের খাবার ও ছোট ঘুম, আসরের পর ব্যায়াম, মাগরিবের পর ছোলা-বাদাম, এশার পর রাতের খাবার।</p></div>
+<div class="card"><h2>😴 ঘুম · ক্ষুধা · মেজাজ</h2>
+<label>ঘুমানোর সময়</label><input type="time" value="${dd.sleepH}" onchange="setDay('sleepH',this.value)">
+<label>ওঠার সময়</label><input type="time" value="${dd.wakeH}" onchange="setDay('wakeH',this.value)">
+<p class="muted">লক্ষ্য: ধীরে ধীরে রাত ১০:৩০টায় ঘুম। প্রতি ৩ দিনে ১৫–২০ মিনিট এগিয়ে আনো।</p>
+<label>আজ ক্ষুধা কেমন?</label><select onchange="setDay('hunger',this.value)"><option value="">বেছে নাও</option>${["খুব কম","কম","মোটামুটি","ভালো","খুব ভালো"].map(o=>`<option ${dd.hunger===o?"selected":""}>${o}</option>`).join("")}</select>
+<label>মেজাজ কেমন?</label><select onchange="setDay('mood',this.value)"><option value="">বেছে নাও</option>${["খারাপ","মোটামুটি","ভালো","খুব ভালো"].map(o=>`<option ${dd.mood===o?"selected":""}>${o}</option>`).join("")}</select></div>
+<div class="card"><div class="spread"><h2>🌙 রমজান মোড</h2><button class="btn ${st.ramadan?"warn":"ghost"} small" onclick="toggleRamadan()">${st.ramadan?"বন্ধ করো":"চালু করো"}</button></div>
+${st.ramadan?RCHECKS.map(([k,label])=>`<label class="check ${dd.rchecks[k]?"done":""}"><input type="checkbox" ${dd.rchecks[k]?"checked":""} onchange="toggleR('${k}',this.checked)"><span>${label}</span></label>`).join("")+`<p class="muted">রোজায় লক্ষ্য ওজন ধরে রাখা; ইফতার, রাতের খাবার আর সেহরিতে পুষিয়ে নাও।</p>`:`<p class="muted">রমজান এলে চালু করো—সেহরি-ইফতারের চেকলিস্ট আসবে।</p>`}
+</div></div>`}
+function graph(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);if(w.length<2)return `<p class="muted">আরেকটা ওজন লিখলেই গ্রাফ দেখা যাবে।</p>`;
+const W=640,H=220,P=36;const min=Math.min(...w.map(x=>x.w),S.settings.start)-1,max=Math.max(...w.map(x=>x.w),S.settings.stretch)+0.5;
+const X=i=>P+i*(W-2*P)/(w.length-1),Y=v=>H-P-(v-min)/(max-min)*(H-2*P);
+const pts=w.map((x,i)=>X(i)+","+Y(x.w)).join(" ");
+return `<svg class="graph" viewBox="0 0 ${W} ${H}"><line x1="${P}" y1="${Y(S.settings.main)}" x2="${W-P}" y2="${Y(S.settings.main)}" stroke="var(--acc2)" stroke-dasharray="6 4"/><text x="${W-P}" y="${Y(S.settings.main)-5}" text-anchor="end" font-size="13" fill="var(--muted)">মূল লক্ষ্য ${bn(S.settings.main)}</text><line x1="${P}" y1="${Y(S.settings.stretch)}" x2="${W-P}" y2="${Y(S.settings.stretch)}" stroke="var(--acc)" stroke-dasharray="6 4"/><text x="${W-P}" y="${Y(S.settings.stretch)-5}" text-anchor="end" font-size="13" fill="var(--muted)">বাড়তি ${bn(S.settings.stretch)}</text><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="3"/>${w.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.w)}" r="5" fill="var(--acc)"/><text x="${X(i)}" y="${Y(x.w)-11}" text-anchor="middle" font-size="13" fill="var(--text)">${bn(x.w)}</text>`).join("")}</svg>`}
+function paceInfo(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1),lw=w[w.length-1],st=S.settings;
+const jan31=new Date(2027,0,31),daysLeft=Math.ceil((jan31-new Date())/864e5);
+let proj="আরও কয়েক সপ্তাহের হিসাব জমলে তারিখ বলা যাবে।";
+if(w.length>=2){const f=w[0],days=(new Date(lw.d)-new Date(f.d))/864e5;if(days>=7&&lw.w>f.w){const rate=(lw.w-f.w)/days;const need=(st.main-lw.w)/rate;const dt=new Date(Date.now()+need*864e5);proj=`এই গতিতে ${bn(st.main)} কেজি পৌঁছাতে পারো প্রায় <b>${bn(dt.getDate())}/${bn(dt.getMonth()+1)}/${bn(dt.getFullYear())}</b> নাগাদ (সপ্তাহে প্রায় ${bn((rate*7).toFixed(2))} কেজি)।`}}
+const chk=lw.w>=57?"তুমি জানুয়ারির পরীক্ষার লক্ষ্যের (৫৭–৫৭.৫) কাছাকাছি/ওপরে আছো 🎉":lw.w>=56?"আর একটু হলেই জানুয়ারির পরীক্ষার লক্ষ্যে পৌঁছাবে।":"জানুয়ারির শেষে ৫৬-এর নিচে থাকলে বাড়তি লক্ষ্য কমিয়ে মূল লক্ষ্যে মন দাও।";
+return{proj,chk,daysLeft}}
+function adviser(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);if(w.length<2)return"দুই সপ্তাহের ওজনের হিসাব জমলে পরামর্শ দেওয়া যাবে।";
+const lw=w[w.length-1];const old=[...w].reverse().find(x=>(new Date(lw.d)-new Date(x.d))/864e5>=14);
+if(!old)return"আরও কিছুদিনের হিসাব লাগবে—প্রতি সপ্তাহে একই দিনে ওজন লেখো।";
+if(lw.w-old.w<0.2)return"⚠️ দুই সপ্তাহে ওজন প্রায় বাড়েনি। প্রতিদিন <b>১৫০–২০০ ক্যালরি</b> বাড়াও: দুপুরে/রাতে আধা প্লেট ভাত বেশি, ভর্তায় ১ চামচ তেল বেশি, বা এক মুঠো বাদাম বেশি। পেটে ব্যথা/বুক জ্বালা/পাতলা পায়খানা হলে বাড়ানো থামাও। ওজন কমতে থাকলে বা বুক ধড়ফড়, হাত কাঁপা, বেশি তৃষ্ণা থাকলে ডাক্তার দেখাও।";
+return"✅ ওজন বাড়ছে ঠিকঠাক। এখনকার খাবারই চালিয়ে যাও, হঠাৎ বেশি বাড়িও না।"}
+function weeklyReport(){let done=0,tot=0,kc=0,wo=0,sl=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const s=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const dd=S.daily[s];if(dd){done+=CHECKS.filter(([k])=>dd.checks[k]).length;kc+=kcalToday(s);if(dd.sleepH&&dd.wakeH){let a=dd.sleepH.split(":").map(Number),b=dd.wakeH.split(":").map(Number);let h=(b[0]*60+b[1])-(a[0]*60+a[1]);if(h<0)h+=1440;sl.push(h/60)}}tot+=CHECKS.length;if(S.workouts[s]&&Object.values(S.workouts[s].sets||{}).some(v=>v))wo++}
+return{done,tot,kc:Math.round(kc/7),wo,sleep:sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):"—"}}
+function vWeight(){const w=[...S.weights].sort((a,b)=>a.d<b.d?1:-1),p=paceInfo(),wr=weeklyReport();
+const miles=[55,56,57,58,59,60,62,64].map(m=>`<span class="pill">${latestW().w>=m?"✅":"⬜"} ${bn(m)} কেজি</span>`).join("");
+const meas=[...S.measurements].sort((a,b)=>a.d<b.d?1:-1);
+const ph=[...S.photos].sort((a,b)=>a.d<b.d?-1:1);
+const pu=[...S.pushups].sort((a,b)=>a.d<b.d?1:-1);
+return `<div class="grid">
+<div class="card wide"><h2>📈 ওজনের গ্রাফ</h2>${graph()}
+<div class="row"><input type="date" id="wdate" value="${todayStr()}" style="flex:1"><input type="number" step="0.1" id="wval" placeholder="ওজন (কেজি)" style="flex:1"><button class="btn" onclick="addWeight()">যোগ করো</button></div>
+<p class="muted">সপ্তাহে একদিন, সকালে খালি পেটে, একই সময়ে মাপো।</p>
+<table><tr><th>তারিখ</th><th>ওজন</th><th></th></tr>${w.map(x=>`<tr><td>${fmtD(x.d)}</td><td>${bn(x.w)} কেজি</td><td><button class="btn ghost small" onclick="editWeight('${x.d}')">ঠিক করো</button> <button class="btn ghost small" onclick="delWeight('${x.d}')">মুছো</button></td></tr>`).join("")}</table></div>
+<div class="card"><h2>🎯 মাইলফলক ও গতি</h2><div>${miles}</div>
+<p style="margin-top:8px">${p.proj}</p>
+<p>জানুয়ারির শেষের পরীক্ষা (লক্ষ্য প্রায় ৫৭–৫৭.৫ কেজি): ${p.daysLeft>0?"আর <b>"+bn(p.daysLeft)+" দিন</b> বাকি।":"সময় হয়ে গেছে।"} ${p.chk}</p></div>
+<div class="card"><h2>🧭 ক্যালরি পরামর্শক</h2><p>${adviser()}</p>
+<h3>📋 সাপ্তাহিক রিপোর্ট কার্ড (শেষ ৭ দিন)</h3>
+<table><tr><td>চেকলিস্ট পূরণ</td><td>${bn(wr.done)}/${bn(wr.tot)}</td></tr><tr><td>গড় ক্যালরি/দিন</td><td>${bn(wr.kc)}</td></tr><tr><td>ব্যায়ামের দিন</td><td>${bn(wr.wo)}</td></tr><tr><td>গড় ঘুম</td><td>${bn(wr.sleep)} ঘণ্টা</td></tr></table></div>
+<div class="card"><h2>📏 শরীরের মাপ</h2>
+<label>তারিখ</label><input type="date" id="mdate" value="${todayStr()}">
+<label>কোমর (ইঞ্চি)</label><input type="number" step="0.1" id="mwaist">
+<label>বুক (ইঞ্চি)</label><input type="number" step="0.1" id="mchest">
+<label>হাত (ইঞ্চি)</label><input type="number" step="0.1" id="marm">
+<button class="btn" style="margin-top:10px" onclick="addMeas()">সেভ করো</button>
+<table>${meas.map(m=>`<tr><td>${fmtD(m.d)}</td><td>কোমর ${bn(m.waist||"—")}</td><td>বুক ${bn(m.chest||"—")}</td><td>হাত ${bn(m.arm||"—")}</td><td><button class="btn ghost small" onclick="delMeas('${m.d}')">মুছো</button></td></tr>`).join("")||`<tr><td class="muted">এখনো মাপ লেখা হয়নি।</td></tr>`}</table></div>
+<div class="card"><h2>📸 সাপ্তাহিক ছবি</h2>
+<p class="muted">প্রতি সপ্তাহে একই জায়গায়, একই আলোতে ছবি তোলো। ছবি ছোট করে এই ব্রাউজারেই সেভ হয়।</p>
+<input type="file" accept="image/*" onchange="addPhoto(this)">
+${ph.length?`<div class="photos" style="margin-top:10px"><div><img src="${ph[0].src}"><p class="muted">প্রথম: ${fmtD(ph[0].d)}</p></div><div><img src="${ph[ph.length-1].src}"><p class="muted">সর্বশেষ: ${fmtD(ph[ph.length-1].d)}</p></div></div>
+<div class="row" style="margin-top:8px">${ph.map((x,i)=>`<span class="pill">${fmtD(x.d)} <a href="#" onclick="delPhoto(${i});return false">মুছো</a></span>`).join("")}</div>`:`<p class="muted">এখনো ছবি নেই।</p>`}</div>
+<div class="card"><h2>💪 পুশ-আপ রেকর্ড</h2>
+<p class="muted">একবারে সর্বোচ্চ কয়টা পারো লেখো (এখন প্রায় ২০, লক্ষ্য ৪০)।</p>
+<div class="row"><input type="number" id="puval" placeholder="কয়টা?" style="flex:1"><button class="btn" onclick="addPushup()">যোগ করো</button></div>
+<table>${pu.map(x=>`<tr><td>${fmtD(x.d)}</td><td>${bn(x.n)}টা</td></tr>`).join("")||`<tr><td class="muted">এখনো রেকর্ড নেই।</td></tr>`}</table>
+${pu.length?`<p>সেরা: <b>${bn(Math.max(...pu.map(x=>x.n)))}টা</b></p>`:""}</div>
+</div>`}
+function vDiet(){const month=todayStr().slice(0,7);const exp=S.expenses.filter(e=>e.d.startsWith(month));const totExp=exp.reduce((s,e)=>s+e.amt,0);
+const gained=latestW().w-S.settings.start;
+const shop=[["ডিম","৬০টা (দিনে ২টা)","প্রায় ৬০০ টাকা"],["ছোলা","১.২ কেজি (দিনে ৪০ গ্রাম)","প্রায় ১৫০ টাকা"],["চিনাবাদাম","৯০০ গ্রাম (দিনে এক মুঠো)","প্রায় ২০০ টাকা"]];
+return `<div class="grid">
+<div class="card wide"><h2>🍚 প্রতিদিনের খাবারের চার্ট (প্রায় ২,৫০০ ক্যালরি)</h2>
+<table><tr><th>সময়</th><th>খাবার</th><th>ক্যালরি</th></tr>
+<tr><td>সকাল ৭–৭:৩০</td><td>ভাত + আলু ভর্তা/ডাল + ১টা ডিম</td><td>৫৫০</td></tr>
+<tr><td>দুপুর</td><td>১.৫–২ প্লেট ভাত + ১–১.৫ বাটি মসুর ডাল + মাছ/মুরগি, না থাকলে শাক ও বেশি ডাল</td><td>৯০০</td></tr>
+<tr><td>মাগরিবের পর</td><td>সিদ্ধ ছোলা (শুকনো ৪০ গ্রাম) + এক মুঠো বাদাম</td><td>৩১৫</td></tr>
+<tr><td>রাত</td><td>১.৫–২ প্লেট ভাত + ডাল/তরকারি; দুপুরে মাছ-মাংস না থাকলে আরেকটা ডিম</td><td>৭৫০</td></tr></table>
+<p class="muted">কলা, দুধ, সয়াবিন ছাড়াই এই চার্ট। টাকা কম থাকলে আগে ডিম, তারপর ছোলা, তারপর বাদাম। প্রোটিন প্রায় ৮৫–৯৫ গ্রাম/দিন।</p>
+<div class="notice">⚠️ পেটে ব্যথা, বুক জ্বালা, বারবার পাতলা পায়খানা বা বমি ভাব হলে খাবার বাড়ানো থামাও। ঠিকমতো খেয়েও ওজন কমতে থাকলে ডাক্তার দেখাও।</div></div>
+<div class="card"><h2>🔍 খাবারের ক্যালরি খোঁজো</h2>
+<div class="row"><input id="fq" placeholder="যেমন: আলু ভর্তা" style="flex:1" onkeydown="if(event.key==='Enter')foodSearch()"><button class="btn" onclick="foodSearch()">খোঁজো</button></div>
+<div id="fres" style="margin-top:8px"><p class="muted">খাবারের নাম লিখে খোঁজো বাটনে চাপ দাও।</p></div></div>
+<div class="card"><h2>🍽️ প্লেট ক্যালকুলেটর</h2>
+<label>ভাত (প্লেট)</label><input type="number" step="0.5" id="pr" value="1.5">
+<label>ডাল (বাটি)</label><input type="number" step="0.5" id="pd" value="1">
+<label>ডিম (টা)</label><input type="number" id="pe" value="1">
+<label>মাছ/মুরগি (টুকরো)</label><input type="number" id="pm" value="0">
+<button class="btn" style="margin-top:10px" onclick="plate()">হিসাব করো</button>
+<p id="pres" style="margin-top:8px"></p></div>
+<div class="card"><h2>🛒 মাসিক বাজারের তালিকা</h2>
+${shop.map(([n,q,p],i)=>`<div class="spread" style="padding:8px 0;border-bottom:1px solid var(--border)"><span><b>${n}</b> — ${q}<br><span class="muted">${p}</span></span><button class="btn ghost small" onclick="copyText('${n} ${q}')">কপি করো</button></div>`).join("")}
+<p class="muted">মোট প্রায় ৯৫০ টাকা/মাস (বাজেট ১,০০০ টাকা)। দাম এলাকাভেদে বদলাতে পারে।</p>
+<h3>সস্তা বাড়তি নাস্তার রেসিপি</h3>
+<ul style="margin-left:20px"><li><b>ছোলা-বাদাম মাখা:</b> সিদ্ধ ছোলা + ভাজা বাদাম + পেঁয়াজ, মরিচ, লবণ, সরিষার তেল।</li>
+<li><b>ডিম-আলু ভর্তা:</b> সিদ্ধ ডিম + আলু + তেল-পেঁয়াজ মেখে ভাতের সঙ্গে।</li>
+<li><b>বাদাম ভাজা:</b> শুকনো কড়াইয়ে বাদাম ভেজে লবণ ছিটিয়ে।</li></ul></div>
+<div class="card"><h2>💰 খরচের হিসাব (এই মাস)</h2>
+<div class="row"><input type="text" id="exname" placeholder="কী কিনলে" style="flex:2"><input type="number" id="examt" placeholder="টাকা" style="flex:1"><button class="btn" onclick="addExpense()">যোগ</button></div>
+<table>${exp.map(e=>`<tr><td>${fmtD(e.d)}</td><td>${e.name}</td><td>${bn(e.amt)} টাকা</td></tr>`).join("")||`<tr><td class="muted">এই মাসে খরচ লেখা হয়নি।</td></tr>`}</table>
+<p>মোট: <b>${bn(totExp)} / ১,০০০ টাকা</b></p>
+<p class="muted">কেজি প্রতি খরচ: ${gained>0?bn(Math.round(S.expenses.reduce((s,e)=>s+e.amt,0)/gained))+" টাকা":"ওজন বাড়লে হিসাব দেখা যাবে"}</p></div>
+</div>`}
+function vExercise(){const d=todayStr();const wo=S.workouts[d]||{sets:{}};
+const dow=new Date().getDay();const isDay=[6,1,3].includes(dow);
+const pain=[...S.pain].sort((a,b)=>a.d<b.d?1:-1);
+return `<div class="grid">
+<div class="card wide"><h2>🏋️ আসরের পরের ব্যায়াম (সপ্তাহে ৩ দিন: শনি, সোম, বুধ)</h2>
+<p>${isDay?"✅ আজ ব্যায়ামের দিন! ৩০–৪৫ মিনিটই যথেষ্ট। আগে ৩–৫ মিনিট হালকা গা গরম করো।":"আজ বিশ্রামের দিন। হালকা হাঁটা চলতে পারে, ভারী ব্যায়াম নয়।"}</p>
+${EX.map(([k,name,plan,form])=>`<div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="spread"><b>${name}</b><span class="pill">${plan}</span></div>
+<p class="muted">${form}</p>
+<div class="sets">${[1,2,3].map(i=>`<button class="${wo.sets[k+i]?"on":""}" onclick="toggleSet('${k}${i}')">${bn(i)}</button>`).join("")}<span class="muted">সেট শেষ হলে নম্বরে চাপ দাও</span></div></div>`).join("")}
+<p class="muted">প্রতি সপ্তাহে প্রতিটা ব্যায়ামে ১–২ বার করে বাড়াও, ফর্ম ঠিক থাকলে। প্রথম সপ্তাহ হালকা রাখো—ব্যথা স্বাভাবিক।</p></div>
+<div class="card"><h2>⏱️ টাইমার</h2><div class="timer" id="timer">০:০০</div>
+<div class="row" style="justify-content:center"><button class="btn" onclick="startTimer(60)">বিশ্রাম ৬০ সেকেন্ড</button><button class="btn ghost" onclick="startTimer(45)">প্ল্যাঙ্ক ৪৫ সেকেন্ড</button><button class="btn ghost" onclick="stopTimer()">থামাও</button></div></div>
+<div class="card"><h2>🩹 ব্যথা ও বিশ্রামের হিসাব</h2>
+<label>কোথায় ব্যথা?</label><input id="painwhere" placeholder="যেমন: বুক, কাঁধ, পা">
+<label>ব্যথা কতটা?</label><select id="painlvl"><option>হালকা</option><option>মাঝারি</option><option>বেশি</option></select>
+<button class="btn" style="margin-top:10px" onclick="addPain()">লেখো</button>
+<div class="notice">⚠️ তীব্র ব্যথা, জয়েন্টে ব্যথা বা ৩ দিনের বেশি ব্যথা থাকলে ব্যায়াম থামিয়ে বিশ্রাম নাও; না কমলে ডাক্তার দেখাও।</div>
+<table>${pain.map(p=>`<tr><td>${fmtD(p.d)}</td><td>${p.where}</td><td>${p.lvl}</td></tr>`).join("")||`<tr><td class="muted">ব্যথার হিসাব নেই।</td></tr>`}</table></div>
+</div>`}
+function calendar(){const now=new Date(),y=now.getFullYear(),m=now.getMonth();const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+let cells="";for(let i=0;i<first;i++)cells+="<div></div>";
+for(let d=1;d<=days;d++){const s=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");const c=completion(s);cells+=`<div class="${c>=0.99?"p3":c>=0.5?"p2":c>0?"p1":""}">${bn(d)}</div>`}
+return `<div class="cal">${cells}</div><p class="muted">গাঢ় সবুজ = পুরো চেকলিস্ট শেষ।</p>`}
+function achievements(){const lw=latestW().w;const list=[
+["🌱","যাত্রা শুরু",S.weights.length>=1],["📈","প্রথম ওজন বেড়েছে",lw>S.settings.start],
+["🎯","৫৭ কেজি ছুঁয়েছো",lw>=57],["🏆","মূল লক্ষ্য ৬০ কেজি",lw>=S.settings.main],
+["👑","বাড়তি লক্ষ্য ৬৪ কেজি",lw>=S.settings.stretch],["🔥","৭ দিনের ধারাবাহিকতা",streak()>=7],
+["💪","৩০টা পুশ-আপ",S.pushups.some(p=>p.n>=30)],["📸","প্রথম সাপ্তাহিক ছবি",S.photos.length>=1]];
+return list.map(([ic,t,got])=>`<div class="ach ${got?"got":""}"><span class="ic">${ic}</span><span>${t} ${got?"✅":""}</span></div>`).join("")}
+function vMore(){const st=S.settings,lw=latestW().w;const bmi=(lw/Math.pow(st.height/100,2)).toFixed(1);
+return `<div class="grid">
+<div class="card"><h2>📅 এই মাসের ক্যালেন্ডার</h2>${calendar()}</div>
+<div class="card"><h2>🏅 অর্জন</h2>${achievements()}</div>
+<div class="card"><h2>🧮 BMI ও ক্যালরি হিসাব</h2>
+<p>তোমার BMI: <b>${bn(bmi)}</b> (স্বাভাবিক ১৮.৫–২৪.৯)। উচ্চতা ${bn(st.height)} সেমি, আদর্শ ওজন প্রায় ৬৪ কেজি।</p>
+<label>বয়স</label><input type="number" id="age" value="23">
+<label>দৈনিক চলাফেরা</label><select id="act"><option value="1.375">হালকা (হাঁটা ১ ঘণ্টা)</option><option value="1.55">মাঝারি (ব্যায়ামসহ)</option><option value="1.2">খুব কম</option></select>
+<button class="btn" style="margin-top:10px" onclick="tdee()">হিসাব করো</button><p id="tdeeres" style="margin-top:8px"></p></div>
+<div class="card"><h2>⚙️ সেটিংস</h2>
+<div class="spread"><span>🌙 ডার্ক মোড</span><button class="btn ghost small" onclick="toggleDark()">${st.dark?"বন্ধ করো":"চালু করো"}</button></div>
+<label>লেখার আকার</label><select onchange="setFont(this.value)"><option value="0.95" ${st.font==0.95?"selected":""}>ছোট</option><option value="1" ${st.font==1?"selected":""}>স্বাভাবিক</option><option value="1.15" ${st.font==1.15?"selected":""}>বড়</option><option value="1.3" ${st.font==1.3?"selected":""}>আরও বড়</option></select>
+<label>শুরুর ওজন (কেজি)</label><input type="number" step="0.1" value="${st.start}" onchange="setSetting('start',+this.value)">
+<label>মূল লক্ষ্য (কেজি)</label><input type="number" step="0.5" value="${st.main}" onchange="setSetting('main',+this.value)">
+<label>বাড়তি লক্ষ্য (কেজি)</label><input type="number" step="0.5" value="${st.stretch}" onchange="setSetting('stretch',+this.value)">
+<label>উচ্চতা (সেমি)</label><input type="number" step="0.1" value="${st.height}" onchange="setSetting('height',+this.value)"></div>
+<div class="card wide"><h2>💾 ব্যাকআপ ও রিপোর্ট</h2>
+<div class="notice">এখন তোমার সব হিসাব <b>এই ব্রাউজারেই</b> সেভ থাকে। ব্রাউজারের ডেটা মুছলে বা ফোন বদলালে হিসাব হারাতে পারে—মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রাখো। পরে Firebase যুক্ত হলে হিসাব অনলাইনে সিঙ্ক হবে।</div>
+<div class="row"><button class="btn" onclick="exportBackup()">ব্যাকআপ ডাউনলোড</button>
+<label class="btn ghost" style="display:inline-block;cursor:pointer">ব্যাকআপ আপলোড<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>
+<button class="btn ghost" onclick="downloadReport()">রিপোর্ট ডাউনলোড</button></div>
+<h3>☁️ ডাটাবেস (পরে আসছে)</h3>
+<p class="muted">Firebase ডাটাবেস পরে যুক্ত করা হবে। তখন এই বাটনে এক চাপে পুরোনো হিসাব ডাটাবেসে উঠে যাবে।</p>
+<button class="btn" disabled>পুরোনো হিসাব ডাটাবেসে তোলো (শীঘ্রই)</button></div>
+</div>`}
+function vGuide(){return `<div class="card guide">
+<h2>📖 গাইড — কীভাবে ব্যবহার করবে</h2>
+<p class="muted">সূচি: প্রথম দিন · প্রতিদিন · সাপ্তাহিক · ডায়েট · ব্যায়াম · আরও · রমজান · সাধারণ প্রশ্ন</p>
+<h3>১. প্রথম দিন কী করবে</h3><ol>
+<li>সকালে খালি পেটে ওজন মেপে <b>ওজন</b> ট্যাবে লেখো। শুরুর হিসাব হিসেবে ১১ ডিসেম্বরের ৫৪ কেজি দেওয়া আছে।</li>
+<li><b>আরও</b> ট্যাবে লক্ষ্য দেখে নাও: মূল ৬০, বাড়তি ৬৪ কেজি। ডার্ক মোড আর লেখার আকার পছন্দমতো করো।</li>
+<li>ফোনের ব্রাউজারের মেনু থেকে “Add to Home screen” দিলে অ্যাপের মতো হোম স্ক্রিনে থাকবে।</li></ol>
+<h3>২. প্রতিদিনের ব্যবহার (আজ ট্যাব)</h3><ol>
+<li>খাবার খাওয়া হলেই চেকলিস্টে টিক দাও—ক্যালরি নিজে নিজে যোগ হবে।</li>
+<li>ডিম আর পানির সংখ্যা + বাটনে বাড়াও।</li>
+<li>নামাজের সময় দেখে রুটিন মেলাও; সময় আনুমানিক, মসজিদের ঘড়িই শেষ কথা।</li>
+<li>রাতে ঘুমের সময়, ক্ষুধা আর মেজাজ লেখো।</li></ol>
+<p><b>নমুনা দিন:</b> ফজর → নাস্তা (৭টা) → পড়াশোনা → যোহর → দুপুরের খাবার → ২০–৩০ মিনিট ঘুম → আসর → ব্যায়াম (ব্যায়ামের দিনে) → মাগরিব → ছোলা-বাদাম → এশা → রাতের খাবার → রাত ১০টায় ফোন দূরে → ১০:৩০টায় ঘুমের চেষ্টা।</p>
+<h3>৩. সাপ্তাহিক ব্যবহার (ওজন ট্যাব)</h3><ul>
+<li>সপ্তাহে একদিন সকালে খালি পেটে ওজন, শরীরের মাপ আর ছবি নাও।</li>
+<li>পুশ-আপ সর্বোচ্চ কয়টা পারো লেখো।</li>
+<li>সাপ্তাহিক রিপোর্ট কার্ড আর গতির হিসাব দেখো। জানুয়ারির শেষে লক্ষ্য প্রায় ৫৭–৫৭.৫ কেজি।</li></ul>
+<h3>৪. ডায়েট ট্যাব</h3><ul>
+<li>খাবারের চার্ট মেনে খাও (কলা-দুধ-সয়াবিন ছাড়া)।</li>
+<li>খাবারের নাম লিখে <b>খোঁজো</b> বাটনে চাপ দিলে ক্যালরি দেখবে।</li>
+<li>প্লেট ক্যালকুলেটরে নিজের প্লেটের হিসাব করো। বাজারের তালিকা কপি বাটনে কপি করো।</li>
+<li>খরচ লিখে রাখো—মাসে ১,০০০ টাকার মধ্যে রাখার চেষ্টা করো।</li></ul>
+<h3>৫. ব্যায়াম ট্যাব</h3><ul>
+<li>শনি, সোম, বুধ—আসরের পর। সেট শেষ হলে নম্বরে টিক দাও, টাইমারে বিশ্রাম নাও।</li>
+<li>ব্যথা হলে লিখে রাখো। তীব্র বা জয়েন্টের ব্যথায় থামো।</li></ul>
+<h3>৬. আরও ট্যাব</h3><ul>
+<li>মাসিক ক্যালেন্ডার, অর্জন, BMI হিসাব, সেটিংস এখানে।</li>
+<li><b>ব্যাকআপ ডাউনলোড</b> মাঝে মাঝে করে রাখো—এখন হিসাব এই ব্রাউজারেই থাকে।</li></ul>
+<h3>৭. রমজান মোড</h3><p>আজ ট্যাবে রমজান মোড চালু করলে সেহরি-ইফতারের চেকলিস্ট আসবে। রোজায় লক্ষ্য ওজন ধরে রাখা।</p>
+<h3>৮. সাধারণ প্রশ্ন ও সমস্যা</h3><ul>
+<li><b>ভুল হিসাব লিখেছি:</b> ওজন ট্যাবে “ঠিক করো” বা “মুছো” বাটন আছে।</li>
+<li><b>ডেটা কোথায় থাকে?</b> এখন এই ফোনের ব্রাউজারে। Firebase যুক্ত হলে অনলাইনে সিঙ্ক হবে, ফোন-কম্পিউটারে একই হিসাব দেখবে। ততদিন ব্যাকআপ রাখো।</li>
+<li><b>ওজন বাড়ছে না:</b> দুই সপ্তাহ না বাড়লে ক্যালরি পরামর্শক যা বলে তাই করো—অল্প করে খাবার বাড়াও।</li>
+<li><b>কখন ডাক্তার দেখাবে:</b> ঠিকমতো খেয়েও ওজন কমলে, বুক ধড়ফড়, হাত কাঁপা, বারবার পাতলা পায়খানা বা বেশি তৃষ্ণা থাকলে।</li>
+<li><b>ছবি সেভ হচ্ছে না:</b> জায়গা শেষ হতে পারে—পুরোনো ছবি মুছো বা ব্যাকআপ নিয়ে জায়গা খালি করো।</li></ul>
+</div>`}
+function render(){document.body.classList.toggle("dark",!!S.settings.dark);
+document.documentElement.style.setProperty("--fs",(16*S.settings.font)+"px");
+$("#tabnav").innerHTML=TABS.map(([k,n])=>`<button class="${TAB===k?"on":""}" onclick="TAB='${k}';render()">${n}</button>`).join("");
+const v={today:vToday,weight:vWeight,diet:vDiet,exercise:vExercise,more:vMore,guide:vGuide}[TAB];
+$("#app").innerHTML=`<section class="tab on">${v()}</section>`;window.scrollTo(0,0)}
+function toggleCheck(k,val){day().checks[k]=val;save();render()}
+function toggleR(k,val){day().rchecks[k]=val;save();render()}
+function count(k,d){const dd=day();dd[k]=Math.max(0,dd[k]+d);save();render()}
+function setDay(k,v){day()[k]=v;save()}
+function toggleRamadan(){S.settings.ramadan=!S.settings.ramadan;save();render()}
+function addWeight(){const d=$("#wdate").value,w=parseFloat($("#wval").value);if(!d||!w||w<20||w>200){alert("ঠিক তারিখ আর ওজন লেখো।");return}
+const ex=S.weights.find(x=>x.d===d);if(ex)ex.w=w;else S.weights.push({d,w});save();render()}
+function editWeight(d){const x=S.weights.find(y=>y.d===d);const v=prompt("নতুন ওজন লেখো (কেজি):",x.w);if(v&&+v>20&&+v<200){x.w=+v;save();render()}}
+function delWeight(d){if(confirm("এই ওজনের হিসাব মুছে ফেলবে?")){S.weights=S.weights.filter(x=>x.d!==d);save();render()}}
+function addMeas(){const d=$("#mdate").value;if(!d)return;S.measurements=S.measurements.filter(m=>m.d!==d);
+S.measurements.push({d,waist:$("#mwaist").value,chest:$("#mchest").value,arm:$("#marm").value});save();render()}
+function delMeas(d){S.measurements=S.measurements.filter(m=>m.d!==d);save();render()}
+function addPhoto(input){const f=input.files[0];if(!f)return;const img=new Image();const url=URL.createObjectURL(f);
+img.onload=()=>{const sc=Math.min(1,480/img.width);const c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+S.photos.push({d:todayStr(),src:c.toDataURL("image/jpeg",0.7)});if(save())render();else{S.photos.pop();render()}};
+img.src=url}
+function delPhoto(i){const ph=[...S.photos].sort((a,b)=>a.d<b.d?-1:1);const t=ph[i];S.photos=S.photos.filter(x=>x!==t);save();render()}
+function addPushup(){const n=parseInt($("#puval").value);if(!n||n<1)return;S.pushups.push({d:todayStr(),n});save();render()}
+function foodSearch(){const q=$("#fq").value.trim();const box=$("#fres");if(!q){box.innerHTML=`<p class="muted">আগে খাবারের নাম লেখো।</p>`;return}
+const hits=FOODS.filter(f=>f[0].includes(q)||q.split(" ").some(w=>w.length>1&&f[0].includes(w)));
+box.innerHTML=hits.length?`<table><tr><th>খাবার</th><th>ক্যালরি</th><th>প্রোটিন</th></tr>${hits.map(f=>`<tr><td>${f[0]}</td><td>${bn(f[1])}</td><td>${bn(f[2])} গ্রাম</td></tr>`).join("")}</table>`:`<p>“${q}” পাওয়া যায়নি। অন্য নামে খুঁজে দেখো, যেমন: ভাত, ডাল, ডিম, ছোলা, বাদাম।</p>`;
+box.scrollIntoView({behavior:"smooth",block:"center"})}
+function plate(){const r=+$("#pr").value||0,d=+$("#pd").value||0,e=+$("#pe").value||0,m=+$("#pm").value||0;
+const kc=Math.round(r*300+d*180+e*78+m*165),pr=Math.round(r*6+d*12+e*6+m*19);
+$("#pres").innerHTML=`এই প্লেটে প্রায় <b>${bn(kc)} ক্যালরি</b> আর <b>${bn(pr)} গ্রাম প্রোটিন</b>।`}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert("কপি হয়েছে: "+t));else prompt("কপি করো:",t)}
+function addExpense(){const name=$("#exname").value.trim(),amt=+$("#examt").value;if(!name||!amt)return;
+S.expenses.push({d:todayStr(),name,amt});save();render()}
+function toggleSet(k){const d=todayStr();if(!S.workouts[d])S.workouts[d]={sets:{}};S.workouts[d].sets[k]=!S.workouts[d].sets[k];save();render()}
+let timerInt=null;
+function startTimer(sec){stopTimer();let left=sec;const el=$("#timer");
+const show=()=>{el.textContent=bn(Math.floor(left/60))+":"+bn(String(left%60).padStart(2,"0"))};show();
+timerInt=setInterval(()=>{left--;if(left<0){stopTimer();el.textContent="শেষ! ✅";if(navigator.vibrate)navigator.vibrate(300);return}show()},1000)}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null}
+function addPain(){const where=$("#painwhere").value.trim();if(!where){alert("কোথায় ব্যথা লেখো।");return}
+S.pain.push({d:todayStr(),where,lvl:$("#painlvl").value});save();render()}
+function tdee(){const age=+$("#age").value||23,act=+$("#act").value,lw=latestW().w;
+const bmr=10*lw+6.25*S.settings.height-5*age+5;const t=Math.round(bmr*act);
+$("#tdeeres").innerHTML=`তোমার দৈনিক খরচ প্রায় <b>${bn(t)} ক্যালরি</b>। ওজন বাড়াতে খাও প্রায় <b>${bn(t+400)}–${bn(t+600)} ক্যালরি</b>।`}
+function toggleDark(){S.settings.dark=!S.settings.dark;save();render()}
+function setFont(v){S.settings.font=+v;save();render()}
+function setSetting(k,v){if(v>0){S.settings[k]=v;save();render()}}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportBackup(){download("weight-journey-backup-"+todayStr()+".json",JSON.stringify(S,null,2))}
+function importBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{try{const data=JSON.parse(r.result);if(!data.settings||!data.weights)throw 0;
+if(confirm("ব্যাকআপের হিসাব বসালে এখনকার হিসাব বদলে যাবে। রাজি?")){S=Object.assign(defState(),data);save();render();alert("ব্যাকআপ বসানো হয়েছে ✅")}}catch(e){alert("এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়।")}};
+r.readAsText(f)}
+function downloadReport(){const lw=latestW(),wr=weeklyReport();
+const txt=["MEHEDI'S Weight Gain Journey — রিপোর্ট","তারিখ: "+todayStr(),"এখনকার ওজন: "+lw.w+" কেজি ("+lw.d+")",
+"মূল লক্ষ্য: "+S.settings.main+" কেজি, বাড়তি লক্ষ্য: "+S.settings.stretch+" কেজি",
+"শেষ ৭ দিন: চেকলিস্ট "+wr.done+"/"+wr.tot+", গড় ক্যালরি "+wr.kc+", ব্যায়ামের দিন "+wr.wo+", গড় ঘুম "+wr.sleep+" ঘণ্টা",
+"","ওজনের হিসাব:",...[...S.weights].sort((a,b)=>a.d<b.d?-1:1).map(x=>x.d+" : "+x.w+" কেজি")].join("\n");
+download("weight-report-"+todayStr()+".txt",txt,"text/plain;charset=utf-8")}
+load();render();
+setInterval(()=>{const el=$("#pcd");if(el&&TAB==="today"){const[np,left]=nextPrayer();el.textContent=bn(Math.floor(left/60))+" ঘণ্টা "+bn(left%60)+" মিনিট"}},60000);
+</script>
+</body>
+</html>
