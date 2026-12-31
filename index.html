@@ -111,10 +111,6 @@ nav.bottom button.on .icwrap{background:var(--soft)}
 @media(min-width:768px){
  .grid{grid-template-columns:repeat(2,1fr)}
  .grid .wide{grid-column:1/-1}
- .today-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
- .today-grid .hero{grid-column:1/-1}
- .today-grid .pace{grid-column:1/-1}
- .today-grid .encourage{grid-column:1/-1}
  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;grid-column:1/-1}
 }
 @media(min-width:1024px){
@@ -153,10 +149,17 @@ header.topbar h1{background:linear-gradient(90deg,var(--accd),var(--acc),var(--a
 .grid>.card:nth-child(4),.stack>.card:nth-child(4){animation-delay:.21s}
 .grid>.card:nth-child(5){animation-delay:.28s}
 .grid>.card:nth-child(6){animation-delay:.35s}
-.card.hero{position:relative;overflow:hidden;border-color:var(--acc);animation:rise .5s ease both,heroGlow 2.6s ease-in-out infinite}
-.card.hero>*{position:relative;z-index:1}
-.card.hero::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:shineSweep 3.6s ease-in-out infinite;pointer-events:none}
-body.dark .card.hero::after{background:linear-gradient(90deg,transparent,rgba(95,211,171,.20),transparent)}
+.card.hero,.card.checklist{position:relative;overflow:hidden;border-color:var(--acc);animation:rise .5s ease both,heroGlow 2.6s ease-in-out infinite}
+.home-clean{max-width:720px;margin:0 auto}
+.card.checklist{padding:22px 18px}
+.card.checklist h2{font-size:24px}
+.card.checklist .check{padding:16px;min-height:60px;font-size:17px}
+.card.checklist .check .tick{width:30px;height:30px;font-size:17px}
+.card.checklist .counter button{width:48px;height:48px;font-size:24px}
+.card.checklist .kcalbox{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.card.hero>*,.card.checklist>*{position:relative;z-index:1}
+.card.hero::after,.card.checklist::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:shineSweep 3.6s ease-in-out infinite;pointer-events:none}
+body.dark .card.hero::after,body.dark .card.checklist::after{background:linear-gradient(90deg,transparent,rgba(95,211,171,.20),transparent)}
 .ringbox svg circle.ringprog{filter:drop-shadow(0 0 7px var(--glow));animation:ringDraw 1.3s ease both}
 .ringbox .rc .num{text-shadow:0 2px 14px var(--glowsoft)}
 button.btn{position:relative;overflow:hidden;box-shadow:0 4px 18px var(--glowsoft);transition:transform .15s,box-shadow .2s}
@@ -278,12 +281,6 @@ if(r.cold)t.cold++;
 t.egg+=dd.egg||0;t.water+=dd.water||0;t.steps+=+r.steps||0;t.pushups+=r.pushups||0;t.read+=r.readMin||0;
 if(sleepHours(d)>=7)t.sleep++;if((r.tasks||[]).filter(x=>String(x).trim()).length>=5)t.tasks++;
 if(chScore(d)>=7)t.full++});return t}
-function chSummary(){const sc=chScore(todayStr()),num=chDayNum(todayStr());
-return `<div class="card chal"><div class="spread"><h2>🏆 ৩ মাসের চ্যালেঞ্জ</h2><span class="pill">${num<1?"শুরু "+fmtD(S.challenge.start):num>90?"৯০ দিন শেষ 🎉":"দিন "+bn(num)+"/৯০"}</span></div>
-<div class="spread"><span>আজকের স্কোর</span><b class="big">${bn(sc)}/৮</b></div>
-<div class="bar"><i style="width:${sc*12.5}%"></i></div>
-<p class="muted">ধারাবাহিকতা: <b>🔥 ${bn(chStreak())} দিন</b> (দিনে অন্তত ৭/৮ পেলেই ধারাবাহিকতা বাড়ে)</p>
-<button class="btn" style="margin-top:10px" onclick="goChallenge()">চ্যালেঞ্জে টিক দাও</button></div>`}
 function chTickRow(k,label,done){return `<label class="check ${done?"done":""}"><input type="checkbox" ${done?"checked":""} onchange="chToggle('${k}',this.checked)"><span class="tick">${done?"✓":""}</span><span class="clabel">${label}</span></label>`}
 function vChallenge(){const d=CHDATE,r=chDay(d),dd=day(d),sc=chScore(d),num=chDayNum(d),t=chTotals();
 const wk=Math.max(1,Math.ceil(Math.max(1,num)/7)),sh=sleepHours(d);
@@ -304,7 +301,7 @@ ${d!==todayStr()?`<button class="btn ghost small" onclick="CHDATE=todayStr();ren
 <span class="counter"><button onclick="countDate('${d}','egg',-1)">−</button><b class="big">${bn(dd.egg)}</b><button class="plus" onclick="countDate('${d}','egg',1)">+</button></span></div>
 <div class="chrow ${dd.water>=12?"done":""}"><span class="clabel">২. পানি — লক্ষ্য ১২ গ্লাস (প্রায় ৩ লিটার)${dd.water>=12?" ✓":""}<br><span class="muted">আজ ট্যাবের পানির হিসাবের সঙ্গেই মিলে যাবে, আলাদা করে লিখতে হবে না</span></span>
 <span class="counter"><button onclick="countDate('${d}','water',-1)">−</button><b class="big">${bn(dd.water)}</b><button class="plus" onclick="countDate('${d}','water',1)">+</button></span></div>
-<div class="chrow ${sh>=7?"done":""}"><span class="clabel">৩. ঘুম — লক্ষ্য ৭ ঘণ্টা${sh>=7?" ✓":""}<br><span class="muted">${+r.sleepHrs>0?"নিজে বসানো হিসাব":sh>0?"আজ ট্যাবের ঘুমের সময় থেকে হিসাব হয়েছে":"ঘুমের সময় না লিখলে এখানে ঘণ্টা বসাও"}</span></span>
+<div class="chrow ${sh>=7?"done":""}"><span class="clabel">৩. ঘুম — লক্ষ্য ৭ ঘণ্টা${sh>=7?" ✓":""}<br><span class="muted">${+r.sleepHrs>0?"নিজে বসানো হিসাব":sh>0?"আরও ট্যাবের ঘুমের সময় থেকে হিসাব হয়েছে":"ঘুমের সময় না লিখলে এখানে ঘণ্টা বসাও"}</span></span>
 <span class="counter"><button onclick="chSleep(-0.5)">−</button><b class="big">${bn(sh)}</b><button class="plus" onclick="chSleep(0.5)">+</button></span></div>
 <div class="chrow ${(+r.steps||0)>=10000?"done":""}"><span class="clabel">৪. কদম — লক্ষ্য ১০,০০০${(+r.steps||0)>=10000?" ✓":""}<br><span class="muted">ফোনের স্টেপ কাউন্টার দেখে সংখ্যাটা লেখো</span></span>
 <span class="row"><input type="number" inputmode="numeric" min="0" step="100" value="${esc(r.steps)}" placeholder="যেমন: ৮৫০০" style="width:130px" onchange="chSet('steps',this.value)"></span></div>
@@ -336,15 +333,11 @@ function ring(pct,lw){const r=53.5,c=2*Math.PI*r;const bmi=(lw.w/Math.pow(S.sett
 function nextPrayer(){const now=new Date(),mins=now.getHours()*60+now.getMinutes();const pt=prayerTimes();for(const[n,h,m]of pt){const t=h*60+m;if(t>mins)return[n,t-mins]}return["ফজর (আগামীকাল)",pt[0][1]*60+pt[0][2]+1440-mins]}
 function checkRow(k,label,kc,done,fn){return `<label class="check ${done?"done":""}"><input type="checkbox" ${done?"checked":""} onchange="${fn}('${k}',this.checked)"><span class="tick">${done?"✓":""}</span><span class="clabel">${label}</span>${kc?`<span class="kcal">${bn(kc)} ক্যালরি</span>`:""}</label>`}
 function last7(){const names=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];let out="";for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const str=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const c=completion(str);out+=`<div class="d ${c>=0.99?"p3":c>=0.5?"p2":c>0?"p1":""}">${names[d.getDay()]}<br><b>${bn(d.getDate())}</b><div class="dot"></div></div>`}return out}
-function vToday(){const dd=day(),lw=latestW(),st=S.settings;
+function heroCard(){const lw=latestW(),st=S.settings;
 const pct=(lw.w-st.start)/(st.main-st.start),pctS=(lw.w-st.start)/(st.stretch-st.start);
-const[np,left]=nextPrayer();const msg=MSG[Math.floor(Date.now()/864e5)%MSG.length];
 const bmi=(lw.w/Math.pow(st.height/100,2)).toFixed(1);
 const daysLeft=Math.max(0,Math.ceil((new Date(2027,2,31)-new Date())/864e5));
-const kc=kcalToday();const p=paceInfo();
-const dateChip=new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"});
-return `<div class="today-grid grid">
-<div class="card hero"><div class="ringwrap">${ring(pct,lw)}<div style="flex:1;min-width:220px">
+return `<div class="card hero wide"><div class="ringwrap">${ring(pct,lw)}<div style="flex:1;min-width:220px">
 <div class="spread"><b style="font-size:18px">${bn(st.start)} → ${bn(st.main)} কেজি মূল লক্ষ্য</b><span class="pill">BMI ${bn(bmi)}</span></div>
 <p class="muted desktop-only">জানুয়ারি থেকে মার্চ ২০২৭ · বাড়ির খাবার, আসরের পর ব্যায়াম, নামাজকেন্দ্রিক রুটিন। শেষ মাপ: ${fmtD(lw.d)}</p>
 <div class="spread" style="margin-top:8px"><span>মূল লক্ষ্য ${bn(st.main)} কেজি</span><b>${bn(Math.round(Math.min(1,Math.max(0,pct))*100))}%</b></div>
@@ -353,40 +346,46 @@ return `<div class="today-grid grid">
 <div class="bar orange"><i style="width:${Math.min(100,Math.max(0,pctS*100))}%"></i></div>
 <div class="row desktop-flex" style="margin-top:10px"><span class="pill">ধারাবাহিকতা ${bn(streak())} দিন</span><span class="pill">মার্চের শেষ পর্যন্ত ${bn(daysLeft)} দিন</span><span class="pill">শেষ মাপ ${fmtD(lw.d)}</span></div>
 <div class="row desktop-flex" style="margin-top:10px"><button class="btn" onclick="TAB='weight';render()">আজকের ওজন লেখো</button><button class="btn ghost" onclick="TAB='exercise';render()">ব্যায়াম শুরু করো</button></div>
-</div></div></div>
-<div class="card"><div class="spread"><h2>আজকের চেকলিস্ট</h2><span class="pill">${dateChip}</span></div>
+</div></div></div>`}
+function paceCard(){const st=S.settings,lw=latestW(),p=paceInfo();
+const pct=(lw.w-st.start)/(st.main-st.start),pctS=(lw.w-st.start)/(st.stretch-st.start);
+return `<div class="card pace wide"><h2>গতির মিটার</h2><div class="duo" style="display:grid;grid-template-columns:1fr;gap:12px">
+<div class="inner"><b>মূল লক্ষ্য ${bn(st.main)} কেজি</b><div class="bar"><i style="width:${Math.min(100,Math.max(0,pct*100))}%"></i></div><p class="muted">${p.proj}</p></div>
+<div class="inner"><b>বাড়তি লক্ষ্য ${bn(st.stretch)} কেজি</b><div class="bar orange"><i style="width:${Math.min(100,Math.max(0,pctS*100))}%"></i></div><p class="muted">জানুয়ারির শেষের পরীক্ষা (প্রায় ৫৭–৫৭.৫ কেজি): ${p.daysLeft>0?"আর <b>"+bn(p.daysLeft)+" দিন</b> বাকি।":"সময় হয়ে গেছে।"} ${p.chk}</p></div>
+</div></div>`}
+function last7Card(){return `<div class="card"><h2>গত ৭ দিন</h2><div class="day7">${last7()}</div><p class="muted" style="margin-top:8px">ধারাবাহিকতা: <b>${bn(streak())} দিন</b></p></div>`}
+function prayerCard(){const[np,left]=nextPrayer();
+return `<div class="card wide"><h2>নামাজের সময় ও দিনের রুটিন</h2>
+<div class="inner" style="background:var(--soft)"><b>পরের ওয়াক্ত: ${np}</b> — আর <b id="pcd">${bn(Math.floor(left/60))} ঘণ্টা ${bn(left%60)} মিনিট</b> বাকি</div>
+<table>${prayerTimes().map(([n,h,m])=>`<tr><td>${n}</td><td style="text-align:right">${bn(((h+11)%12)+1)}:${bn(String(m).padStart(2,"0"))} ${h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"রাত"}</td></tr>`).join("")}</table>
+<p class="muted">কুমিল্লার আনুমানিক সময়; মসজিদের ঘড়িই শেষ কথা। ফজরের পর নাস্তা, যোহরের পর দুপুরের খাবার ও ছোট ঘুম, আসরের পর ব্যায়াম, মাগরিবের পর ছোলা-বাদাম, এশার পর রাতের খাবার।</p></div>`}
+function sleepCard(){const dd=day();
+return `<div class="card"><h2>ঘুমের হিসাব</h2>
+<label>ঘুমানোর সময়</label><input type="time" value="${dd.sleepH}" onchange="setDay('sleepH',this.value)">
+<label>ওঠার সময়</label><input type="time" value="${dd.wakeH}" onchange="setDay('wakeH',this.value)">
+<p class="muted" style="margin-top:8px">লক্ষ্য: ধীরে ধীরে রাত ১০:৩০টায় ঘুম। প্রতি ৩ দিনে ১৫–২০ মিনিট এগিয়ে আনো।</p></div>`}
+function moodCard(){const dd=day();
+return `<div class="card"><h2>ক্ষুধা ও মেজাজ</h2>
+<label>আজ ক্ষুধা কেমন?</label><select onchange="setDay('hunger',this.value)"><option value="">বেছে নাও</option>${["খুব কম","কম","মোটামুটি","ভালো","খুব ভালো"].map(o=>`<option ${dd.hunger===o?"selected":""}>${o}</option>`).join("")}</select>
+<label>মেজাজ কেমন?</label><select onchange="setDay('mood',this.value)"><option value="">বেছে নাও</option>${["খারাপ","মোটামুটি","ভালো","খুব ভালো"].map(o=>`<option ${dd.mood===o?"selected":""}>${o}</option>`).join("")}</select></div>`}
+function encourageBanner(){const msg=MSG[Math.floor(Date.now()/864e5)%MSG.length];
+return `<div class="encourage" style="grid-column:1/-1">${msg}</div>`}
+function vToday(){const dd=day(),st=S.settings;
+const kc=kcalToday();
+const dateChip=new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"});
+return `<div class="home-clean">
+<div class="card checklist"><div class="spread"><h2>আজকের চেকলিস্ট</h2><span class="pill">${dateChip}</span></div>
 <div class="spread"><span class="muted">খাওয়া হলেই টিক দাও</span><button class="btn ${st.ramadan?"warn":"ghost"} small" onclick="toggleRamadan()">রমজান মোড ${st.ramadan?"বন্ধ করো":"চালু করো"}</button></div>
 ${st.ramadan?RCHECKS.map(([k,label])=>checkRow(k,label,0,dd.rchecks[k],"toggleR")).join("")+`<p class="muted">রোজায় লক্ষ্য ওজন ধরে রাখা; ইফতার, রাতের খাবার আর সেহরিতে পুষিয়ে নাও।</p>`:""}
 ${CHECKS.map(([k,label,kc])=>checkRow(k,label,kc,dd.checks[k],"toggleCheck")).join("")}
-<div class="row" style="margin-top:14px;gap:28px">
+<div class="row" style="margin-top:18px;gap:36px">
 <div><div class="muted">ডিম (লক্ষ্য ২টা)</div><div class="counter"><button onclick="count('egg',-1)">−</button><b class="big">${bn(dd.egg)}</b><button class="plus" onclick="count('egg',1)">+</button></div></div>
 <div><div class="muted">পানি (গ্লাস)</div><div class="counter"><button onclick="count('water',-1)">−</button><b class="big">${bn(dd.water)}</b><button class="plus" onclick="count('water',1)">+</button></div></div>
-</div></div>
-<div class="stack">
-${chSummary()}
-<div class="card"><h2>আজকের ক্যালরি</h2><div class="huge"><span data-count="${kc}">${bn(kc)}</span> <span style="font-size:18px" class="muted">/ প্রায় ২,৫১৫ ক্যালরি</span></div>
-<div class="bar amber"><i style="width:${Math.min(100,kc/2515*100)}%"></i></div>
-<table>${CHECKS.filter(c=>c[2]).map(([k,label,kc])=>`<tr><td>${dd.checks[k]?"✓":"○"} ${label.split(" (")[0]}</td><td style="text-align:right">${bn(dd.checks[k]?kc:0)} / ${bn(kc)}</td></tr>`).join("")}</table></div>
-<div class="card"><h2>গত ৭ দিন</h2><div class="day7">${last7()}</div><p class="muted" style="margin-top:8px">ধারাবাহিকতা: <b>${bn(streak())} দিন</b></p></div>
-<div class="card"><h2>নামাজের সময় ও দিনের রুটিন</h2>
-<div class="inner" style="background:var(--soft)"><b>পরের ওয়াক্ত: ${np}</b> — আর <b id="pcd">${bn(Math.floor(left/60))} ঘণ্টা ${bn(left%60)} মিনিট</b> বাকি</div>
-<table>${prayerTimes().map(([n,h,m])=>`<tr><td>${n}</td><td style="text-align:right">${bn(((h+11)%12)+1)}:${bn(String(m).padStart(2,"0"))} ${h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"রাত"}</td></tr>`).join("")}</table>
-<p class="muted">কুমিল্লার আনুমানিক সময়; মসজিদের ঘড়িই শেষ কথা। ফজরের পর নাস্তা, যোহরের পর দুপুরের খাবার ও ছোট ঘুম, আসরের পর ব্যায়াম, মাগরিবের পর ছোলা-বাদাম, এশার পর রাতের খাবার।</p></div>
 </div>
-<div class="card pace"><h2>গতির মিটার</h2><div class="duo" style="display:grid;grid-template-columns:1fr;gap:12px">
-<div class="inner"><b>মূল লক্ষ্য ${bn(st.main)} কেজি</b><div class="bar"><i style="width:${Math.min(100,Math.max(0,pct*100))}%"></i></div><p class="muted">${p.proj}</p></div>
-<div class="inner"><b>বাড়তি লক্ষ্য ${bn(st.stretch)} কেজি</b><div class="bar orange"><i style="width:${Math.min(100,Math.max(0,pctS*100))}%"></i></div><p class="muted">জানুয়ারির শেষের পরীক্ষা (প্রায় ৫৭–৫৭.৫ কেজি): ${p.daysLeft>0?"আর <b>"+bn(p.daysLeft)+" দিন</b> বাকি।":"সময় হয়ে গেছে।"} ${p.chk}</p></div>
-</div></div>
-<div class="duo">
-<div class="card"><h2>ঘুমের হিসাব</h2>
-<label>ঘুমানোর সময়</label><input type="time" value="${dd.sleepH}" onchange="setDay('sleepH',this.value)">
-<label>ওঠার সময়</label><input type="time" value="${dd.wakeH}" onchange="setDay('wakeH',this.value)">
-<p class="muted" style="margin-top:8px">লক্ষ্য: ধীরে ধীরে রাত ১০:৩০টায় ঘুম। প্রতি ৩ দিনে ১৫–২০ মিনিট এগিয়ে আনো।</p></div>
-<div class="card"><h2>ক্ষুধা ও মেজাজ</h2>
-<label>আজ ক্ষুধা কেমন?</label><select onchange="setDay('hunger',this.value)"><option value="">বেছে নাও</option>${["খুব কম","কম","মোটামুটি","ভালো","খুব ভালো"].map(o=>`<option ${dd.hunger===o?"selected":""}>${o}</option>`).join("")}</select>
-<label>মেজাজ কেমন?</label><select onchange="setDay('mood',this.value)"><option value="">বেছে নাও</option>${["খারাপ","মোটামুটি","ভালো","খুব ভালো"].map(o=>`<option ${dd.mood===o?"selected":""}>${o}</option>`).join("")}</select></div>
+<div class="kcalbox"><div class="spread"><span class="muted">আজকের ক্যালরি</span><span class="muted">লক্ষ্য প্রায় ২,৫১৫</span></div>
+<div class="huge"><span data-count="${kc}">${bn(kc)}</span> <span style="font-size:18px" class="muted">ক্যালরি</span></div>
+<div class="bar amber"><i style="width:${Math.min(100,kc/2515*100)}%"></i></div></div>
 </div>
-<div class="encourage">${msg}</div>
 </div>`}
 function graph(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);if(w.length<2)return `<p class="muted">আরেকটা ওজন লিখলেই গ্রাফ দেখা যাবে।</p>`;
 const W=640,H=220,P=36;const min=Math.min(...w.map(x=>x.w),S.settings.start)-1,max=Math.max(...w.map(x=>x.w),S.settings.stretch)+0.5;
@@ -413,6 +412,9 @@ const ph=[...S.photos].sort((a,b)=>a.d<b.d?-1:1);
 const pu=[...S.pushups].sort((a,b)=>a.d<b.d?1:-1);
 const gained=(lw.w-st.start).toFixed(1);
 return `<div class="grid">
+${heroCard()}
+${paceCard()}
+${last7Card()}
 <div class="card wide"><h2>ওজনের যাত্রা</h2><p class="muted">${bn(st.start)} কেজি থেকে মূল লক্ষ্য ${bn(st.main)} কেজি, বাড়তি লক্ষ্য ${bn(st.stretch)} কেজি। সবুজ রেখা তোমার ওজন, হলুদ ড্যাশ লক্ষ্যের গতি।</p>${graph()}</div>
 <div class="card wide"><div class="statgrid">
 <div class="stat"><div class="v">${bn(lw.w)}</div><div class="l">এখনকার ওজন (কেজি)</div></div>
@@ -513,6 +515,10 @@ const wr=weeklyReport();const month=todayStr().slice(0,7);
 const exp=S.expenses.filter(e=>e.d.startsWith(month));const totExp=exp.reduce((a,e)=>a+e.amt,0);
 const gained=lw-st.start;
 return `<div class="grid">
+${prayerCard()}
+${sleepCard()}
+${moodCard()}
+${encourageBanner()}
 <div class="card wide"><h2>অর্জন</h2>${achievements()}</div>
 <div class="card"><h2>সাপ্তাহিক রিপোর্ট কার্ড</h2><p class="muted">শেষ ৭ দিন</p>
 <table><tr><td>চেকলিস্ট পূরণ</td><td style="text-align:right"><b>${bn(wr.done)}/${bn(wr.tot)}</b></td></tr>
@@ -564,13 +570,13 @@ function vGuide(){return `<div class="card guide" style="margin-bottom:16px">
 </div><div class="card" id="g2"><h2>২. প্রতিদিনের ব্যবহার (আজ ট্যাব)</h2><ol>
 <li>খাবার খাওয়া হলেই চেকলিস্টে টিক দাও—ক্যালরি নিজে নিজে যোগ হবে।</li>
 <li>ডিম আর পানির সংখ্যা + বাটনে বাড়াও।</li>
-<li>নামাজের সময় দেখে রুটিন মেলাও; সময় আনুমানিক, মসজিদের ঘড়িই শেষ কথা।</li>
-<li>রাতে ঘুমের সময়, ক্ষুধা আর মেজাজ লেখো।</li></ol>
+<li>হোম পেজে শুধু এই চেকলিস্টটাই থাকে—একদম ক্লিন।</li>
+<li>নামাজের সময়, ঘুমের হিসাব আর ক্ষুধা-মেজাজ <b>আরও</b> ট্যাবে লেখো; সময় আনুমানিক, মসজিদের ঘড়িই শেষ কথা।</li></ol>
 <p><b>নমুনা দিন:</b> ফজর → নাস্তা (৭টা) → পড়াশোনা → যোহর → দুপুরের খাবার → ২০–৩০ মিনিট ঘুম → আসর → ব্যায়াম (ব্যায়ামের দিনে) → মাগরিব → ছোলা-বাদাম → এশা → রাতের খাবার → রাত ১০টায় ফোন দূরে → ১০:৩০টায় ঘুমের চেষ্টা।</p>
 </div><div class="card" id="g3"><h2>৩. সাপ্তাহিক ব্যবহার (ওজন ট্যাব)</h2><ul>
 <li>সপ্তাহে একদিন সকালে খালি পেটে ওজন, শরীরের মাপ আর ছবি নাও।</li>
 <li>পুশ-আপ সর্বোচ্চ কয়টা পারো লেখো।</li>
-<li>সাপ্তাহিক রিপোর্ট কার্ড আর গতির হিসাব দেখো। জানুয়ারির শেষে লক্ষ্য প্রায় ৫৭–৫৭.৫ কেজি।</li></ul>
+<li>লক্ষ্যের অগ্রগতি (রিং), গতির মিটার আর গত ৭ দিনের হিসাব এই <b>ওজন</b> ট্যাবের ওপরেই পাবে। সাপ্তাহিক রিপোর্ট কার্ড <b>আরও</b> ট্যাবে। জানুয়ারির শেষে লক্ষ্য প্রায় ৫৭–৫৭.৫ কেজি।</li></ul>
 </div><div class="card" id="g4"><h2>৪. ডায়েট ট্যাব</h2><ul>
 <li>খাবারের চার্ট মেনে খাও (কলা-দুধ-সয়াবিন ছাড়া)।</li>
 <li>খাবারের নাম লিখে <b>খোঁজো</b> বাটনে চাপ দিলে ক্যালরি দেখবে।</li>
@@ -580,7 +586,7 @@ function vGuide(){return `<div class="card guide" style="margin-bottom:16px">
 <li>শনি, সোম, বুধ—আসরের পর। সেট শেষ হলে নম্বরে টিক দাও, টাইমারে বিশ্রাম নাও।</li>
 <li>ব্যথা হলে লিখে রাখো। তীব্র বা জয়েন্টের ব্যথায় থামো।</li></ul>
 </div><div class="card" id="g6"><h2>৬. আরও ট্যাব</h2><ul>
-<li>মাসিক ক্যালেন্ডার, অর্জন, BMI হিসাব, সেটিংস এখানে।</li>
+<li>নামাজের সময় ও রুটিন, ঘুমের হিসাব, ক্ষুধা-মেজাজ, মাসিক ক্যালেন্ডার, অর্জন, BMI হিসাব, সেটিংস এখানে।</li>
 <li><b>ব্যাকআপ ডাউনলোড</b> মাঝে মাঝে করে রাখো—এখন হিসাব এই ব্রাউজারেই থাকে।</li></ul>
 </div><div class="card" id="g7"><h2>৭. রমজান মোড</h2><p>আজ ট্যাবে রমজান মোড চালু করলে সেহরি-ইফতারের চেকলিস্ট আসবে। রোজায় লক্ষ্য ওজন ধরে রাখা।</p>
 </div><div class="card" id="g8"><h2>৮. সাধারণ প্রশ্ন ও সমস্যা</h2><ul>
@@ -590,7 +596,7 @@ function vGuide(){return `<div class="card guide" style="margin-bottom:16px">
 <li><b>কখন ডাক্তার দেখাবে:</b> ঠিকমতো খেয়েও ওজন কমলে, বুক ধড়ফড়, হাত কাঁপা, বারবার পাতলা পায়খানা বা বেশি তৃষ্ণা থাকলে।</li>
 <li><b>ছবি সেভ হচ্ছে না:</b> জায়গা শেষ হতে পারে—পুরোনো ছবি মুছো বা ব্যাকআপ নিয়ে জায়গা খালি করো।</li></ul></div>
 <div class="card" id="g9"><h2>৯. ৩ মাসের চ্যালেঞ্জ</h2><ul>
-<li><b>আজ</b> ট্যাবে চ্যালেঞ্জের সারাংশ (আজকের স্কোর আর ধারাবাহিকতা) দেখবে; পুরো অংশটা <b>ব্যায়াম</b> ট্যাবের একদম ওপরে।</li>
+<li>পুরো চ্যালেঞ্জ অংশটা (আজকের স্কোর, ধারাবাহিকতা, ৯০ দিনের গ্রিড) <b>ব্যায়াম</b> ট্যাবের একদম ওপরে।</li>
 <li>প্রতিদিন ৮টা কাজে টিক/সংখ্যা বসাও। <b>অন্তত ৭/৮</b> পেলেই দিন সম্পূর্ণ, ধারাবাহিকতা বাড়বে। একদিন কম হলেও পরের দিন আবার শুরু করো।</li>
 <li>ডিম আর পানির হিসাব আজ ট্যাবের কাউন্টারের সঙ্গেই মিলে যায়—দুই জায়গায় লিখতে হবে না। ঘুমের হিসাব ঘুমের সময় থেকে নিজে নিজে আসে, না হলে ঘণ্টা বসিয়ে দাও।</li>
 <li><b>পুশ-আপ কেন ৩০০ নয়:</b> এখন তুমি একবারে প্রায় ২০টা পারো। হঠাৎ দিনে ৩০০ করতে গেলে কাঁধ-কবজিতে ব্যথা হয়ে ব্যায়ামই বন্ধ হয়ে যেতে পারে। তাই লক্ষ্য সারাদিনে ভাগে ভাগে ৬০টা থেকে শুরু, প্রতি ২ সপ্তাহে বেড়ে শেষে ২০০। ব্যথা হলে বিশ্রাম, সপ্তাহে ১ দিন হালকা।</li>
@@ -684,7 +690,7 @@ const txt=["MEHEDI'S Weight Gain Journey — রিপোর্ট","তার�
 "","ওজনের হিসাব:",...[...S.weights].sort((a,b)=>a.d<b.d?-1:1).map(x=>x.d+" : "+x.w+" কেজি")].join("\n");
 download("weight-report-"+todayStr()+".txt",txt,"text/plain;charset=utf-8")}
 load();render();
-setInterval(()=>{const el=$("#pcd");if(el&&TAB==="today"){const[np,left]=nextPrayer();el.textContent=bn(Math.floor(left/60))+" ঘণ্টা "+bn(left%60)+" মিনিট"}},60000);
+setInterval(()=>{const el=$("#pcd");if(el&&TAB==="more"){const[np,left]=nextPrayer();el.textContent=bn(Math.floor(left/60))+" ঘণ্টা "+bn(left%60)+" মিনিট"}},60000);
 </script>
 </body>
 </html>
